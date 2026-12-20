@@ -1,0 +1,20 @@
+# OS junk
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Local temp test screenshots, previews, and logs
+*.png
+*.jpg
+*.jpeg
+*.webp
+preview-*.html
+edge-prof-*
+edge-log-*.txt
+*.log
+
+# Editor folders
+.vscode/
+.idea/
