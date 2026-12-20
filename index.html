@@ -4918,6 +4918,8 @@
           title: "Dean's Faculty Meeting",
           speakerLabel: "The Dean just said",
           plainNotePrefix: "Plain English",
+          defaultAudioSrc: "audio/track1-dean.mp3",
+          defaultAudioLabel: "♪ Recorded Voiceover",
           teacherNote: "Play 1st Listen straight through for tone & gist, then switch to 2nd Listen. After decoding #1–#5, flip to “Plain English” so students hear the stark register contrast!",
           pace: "~4 min",
           paceSub: "1st listen ~1.5 · decode ~2.5",
@@ -4925,18 +4927,18 @@
             "How does the Dean want to sound? How do they actually sound?",
             "What are the real pieces of bad news for teachers?"
           ],
-          totalDuration: 84,
+          totalDuration: 80,
           plainDuration: 48,
           chunks: [
-            { start: 0, end: 10, targetId: null, text: "Good morning, faculty, and thank you for joining today's departmental update. As you know, this semester has brought unprecedented enrollment headwinds." },
-            { start: 10, end: 21, targetId: 1, before: "To protect our long-term agility, we are ", phrase: "initiating a strategic teaching-assistant realignment", after: " across three departments starting Friday." },
-            { start: 21, end: 28, targetId: null, text: "I know change feels uncomfortable, and administration deeply values every single educator." },
-            { start: 28, end: 40, targetId: 2, before: "Regarding last week's exam glitch, ", phrase: "suboptimal configuration decisions were made", after: " during the gradebook migration, affecting midterm scores." },
-            { start: 40, end: 49, targetId: null, text: "Our IT team worked through the weekend to stabilize our core campus systems and restore student confidence." },
-            { start: 49, end: 61, targetId: 3, before: "Moving forward, we will be ", phrase: "leveraging hyper-agile cross-functional synergies", after: " to cover the remaining class sections without additional hires." },
-            { start: 61, end: 72, targetId: 4, before: "Because we are currently navigating a ", phrase: "leaner operational resource trajectory", after: ", department printing allowances and faculty-lounge coffee will be paused indefinitely." },
-            { start: 72, end: 80, targetId: 5, before: "Finally, ", phrase: "the decision has been taken", after: " to transition all instructors back to five days on campus next Monday." },
-            { start: 80, end: 84, targetId: null, text: "Thank you for your relentless commitment to our shared academic mission." }
+            { start: 0.9, end: 5.6, targetId: null, text: "Good morning, faculty, and thank you for joining today's departmental update. As you know, this semester has brought unprecedented enrollment headwinds." },
+            { start: 6.6, end: 20.8, targetId: 1, before: "To protect our long-term agility, we are ", phrase: "initiating a strategic teaching-assistant realignment", after: " across three departments starting Friday." },
+            { start: 22.0, end: 27.9, targetId: null, text: "I know change feels uncomfortable, and administration deeply values every single educator." },
+            { start: 29.1, end: 37.9, targetId: 2, before: "Regarding last week's exam glitch, ", phrase: "suboptimal configuration decisions were made", after: " during the gradebook migration, affecting midterm scores." },
+            { start: 39.0, end: 45.5, targetId: null, text: "Our IT team worked through the weekend to stabilize our core campus systems and restore student confidence." },
+            { start: 46.5, end: 55.5, targetId: 3, before: "Moving forward, we will be ", phrase: "leveraging hyper-agile cross-functional synergies", after: " to cover the remaining class sections without additional hires." },
+            { start: 56.6, end: 66.9, targetId: 4, before: "Because we are currently navigating a ", phrase: "leaner operational resource trajectory", after: ", department printing allowances and faculty-lounge coffee will be paused indefinitely." },
+            { start: 68.1, end: 75.2, targetId: 5, before: "Finally, ", phrase: "the decision has been taken", after: " to transition all instructors back to five days on campus next Monday." },
+            { start: 76.2, end: 79.8, targetId: null, text: "Thank you for your relentless commitment to our shared academic mission." }
           ],
           plainChunks: [
             { start: 0, end: 5, targetId: null, text: "Good morning, everyone. Student numbers were pretty bad this semester." },
@@ -4951,7 +4953,7 @@
           ],
           targets: [
             {
-              id: 1, chunkIndex: 1, start: 10,
+              id: 1, chunkIndex: 1, start: 6.6,
               phrase: "initiating a strategic teaching-assistant realignment",
               plain: "We are cutting teaching assistants in three departments on Friday.",
               tricks: ["euphemism", "jargon"], trickLabel: "Euphemism + Jargon",
@@ -4963,7 +4965,7 @@
               explanation: "‘teaching-assistant realignment’ softens ‘cutting TAs’ (Euphemism) using abstract admin buzzwords (Jargon Stacking)."
             },
             {
-              id: 2, chunkIndex: 3, start: 28,
+              id: 2, chunkIndex: 3, start: 29.1,
               phrase: "suboptimal configuration decisions were made",
               plain: "Someone on our team messed up the exam portal and lost midterm grades.",
               tricks: ["passive", "euphemism"], trickLabel: "Passive + Euphemism",
@@ -4975,7 +4977,7 @@
               explanation: "‘decisions were made’ erases WHO broke the gradebook (Passive Voice), and ‘suboptimal’ softens ‘terrible mistake’ (Euphemism)."
             },
             {
-              id: 3, chunkIndex: 5, start: 49,
+              id: 3, chunkIndex: 5, start: 46.5,
               phrase: "leveraging hyper-agile cross-functional synergies",
               plain: "Remaining teachers have to cover extra classes with no extra pay.",
               tricks: ["jargon"], trickLabel: "Jargon Stacking",
@@ -4987,7 +4989,7 @@
               explanation: "Pure Jargon Stacking: three abstract buzzwords piled up to hide a heavier teaching load."
             },
             {
-              id: 4, chunkIndex: 6, start: 61,
+              id: 4, chunkIndex: 6, start: 56.6,
               phrase: "leaner operational resource trajectory",
               plain: "The department cut the budget, so printing and lounge coffee are gone.",
               tricks: ["euphemism", "jargon"], trickLabel: "Euphemism + Jargon",
@@ -4999,7 +5001,7 @@
               explanation: "‘leaner operational resource trajectory’ softens ‘we cut the budget’ (Euphemism) with finance buzzword fog (Jargon Stacking)."
             },
             {
-              id: 5, chunkIndex: 7, start: 72,
+              id: 5, chunkIndex: 7, start: 68.1,
               phrase: "the decision has been taken",
               plain: "Administration ordered every instructor back on campus five days a week.",
               tricks: ["passive"], trickLabel: "Passive Voice",
@@ -6595,6 +6597,7 @@
         let audioVariant = "corp"; // "corp" | "plain"
         let transcriptWanted = false;
         let useMp3 = false;
+        let isBundledAudio = false;
         let mp3Url = null;
         let mp3DisplayName = "";
         let isPlaying = false;
@@ -6637,7 +6640,7 @@
         function activeBaseDuration() { return audioVariant === "plain" ? cfg.plainDuration : cfg.totalDuration; }
         function mp3Ready() { return audioVariant === "corp" && useMp3 && Number.isFinite(audioEl.duration) && audioEl.duration > 0; }
         function getDuration() { return mp3Ready() ? audioEl.duration : activeBaseDuration(); }
-        function timeScale() { return mp3Ready() ? audioEl.duration / cfg.totalDuration : 1; }
+        function timeScale() { return mp3Ready() && !isBundledAudio ? audioEl.duration / cfg.totalDuration : 1; }
         function getTargetTime(t) {
           if (audioVariant === "plain") {
             const pc = cfg.plainChunks[t.chunkIndex];
@@ -6920,7 +6923,7 @@
 
         function play() {
           if (useMp3 && audioVariant === "corp") {
-            audioEl.play().then(() => { isPlaying = true; statusEl.textContent = "Playing custom MP3"; updateUI(); })
+            audioEl.play().then(() => { isPlaying = true; statusEl.textContent = isBundledAudio ? "Playing recorded voiceover" : "Playing custom MP3"; updateUI(); })
               .catch(() => { statusEl.textContent = "Tap Play again to start MP3"; });
             return;
           }
@@ -6994,7 +6997,7 @@
             const target = Math.min(d, Math.max(0, currentTime + deltaSec));
             audioEl.currentTime = target;
             currentTime = target;
-            const mapped = d > 0 ? (target / d) * cfg.totalDuration : 0;
+            const mapped = isBundledAudio ? currentTime : (d > 0 ? (target / d) * cfg.totalDuration : 0);
             const idx = cfg.chunks.findIndex((c) => mapped >= c.start && mapped < c.end);
             if (idx >= 0) chunkIndex = idx;
             statusEl.textContent = `${deltaSec < 0 ? "Back" : "Skipped"} ${Math.abs(deltaSec)}s → ${formatTime(target)}`;
@@ -7080,7 +7083,7 @@
         });
 
         btnSpeed.addEventListener("click", () => {
-          if (useMp3) return;
+          if (useMp3 && audioVariant === "corp") return;
           speechRate = speechRate === 0.9 ? 1.0 : 0.9;
           btnSpeed.textContent = speechRate === 0.9 ? "Speed: Clear 0.9×" : "Speed: Normal 1.0×";
           btnSpeed.setAttribute("aria-pressed", String(speechRate === 0.9));
@@ -7114,6 +7117,7 @@
         btnUseTts.addEventListener("click", () => {
           pause();
           useMp3 = false;
+          isBundledAudio = false;
           mp3DisplayName = "";
           if (mp3Url) { URL.revokeObjectURL(mp3Url); mp3Url = null; }
           audioEl.removeAttribute("src");
@@ -7129,12 +7133,24 @@
         audioEl.addEventListener("timeupdate", () => {
           if (!useMp3 || audioVariant !== "corp") return;
           currentTime = audioEl.currentTime;
-          const mapped = (currentTime / getDuration()) * cfg.totalDuration;
+          const d = getDuration();
+          const mapped = isBundledAudio ? currentTime : (d > 0 ? (currentTime / d) * cfg.totalDuration : 0);
           const idx = cfg.chunks.findIndex((c) => mapped >= c.start && mapped < c.end);
           if (idx >= 0) chunkIndex = idx;
           updateProgress();
         });
         audioEl.addEventListener("ended", () => { if (useMp3 && audioVariant === "corp") onFinished(); });
+        audioEl.addEventListener("error", () => {
+          if (!isBundledAudio) return;
+          isBundledAudio = false;
+          useMp3 = false;
+          mp3DisplayName = "";
+          audioEl.removeAttribute("src");
+          btnUseTts.hidden = true;
+          btnSpeed.disabled = false;
+          sourceLabel.textContent = audioVariant === "plain" ? "Built-In Voice (Plain)" : "Built-In Voice";
+          updateUI();
+        });
 
         btnReset.addEventListener("click", () => {
           restart();
@@ -7143,6 +7159,18 @@
           alertFeedback.hidden = true;
           updateUI();
         });
+
+        if (cfg.defaultAudioSrc) {
+          useMp3 = true;
+          isBundledAudio = true;
+          mp3DisplayName = cfg.defaultAudioLabel || "♪ Recorded Voiceover";
+          audioEl.src = cfg.defaultAudioSrc;
+          audioEl.playbackRate = 1.0;
+          btnUseTts.hidden = false;
+          btnSpeed.disabled = true;
+          ttsNotice.hidden = true;
+          sourceLabel.textContent = mp3DisplayName;
+        }
 
         applyMode();
         updateCounters();
@@ -7173,6 +7201,7 @@
             mp3Url = URL.createObjectURL(file);
             audioEl.src = mp3Url;
             useMp3 = true;
+            isBundledAudio = false;
             mp3DisplayName = `♪ ${file.name.length > 22 ? file.name.slice(0, 20) + "…" : file.name}`;
             if (audioVariant === "plain") {
               audioVariant = "corp";
