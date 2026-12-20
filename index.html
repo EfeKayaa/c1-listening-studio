@@ -4920,6 +4920,8 @@
           plainNotePrefix: "Plain English",
           defaultAudioSrc: "audio/track1-dean.mp3",
           defaultAudioLabel: "♪ Recorded Voiceover",
+          defaultPlainAudioSrc: "audio/track1-dean-plain.mp3",
+          defaultPlainAudioLabel: "♪ Recorded Plain Voiceover",
           teacherNote: "Play 1st Listen straight through for tone & gist, then switch to 2nd Listen. After decoding #1–#5, flip to “Plain English” so students hear the stark register contrast!",
           pace: "~4 min",
           paceSub: "1st listen ~1.5 · decode ~2.5",
@@ -4953,7 +4955,7 @@
           ],
           targets: [
             {
-              id: 1, chunkIndex: 1, start: 6.6,
+              id: 1, chunkIndex: 1, start: 14.3,
               phrase: "initiating a strategic teaching-assistant realignment",
               plain: "We are cutting teaching assistants in three departments on Friday.",
               tricks: ["euphemism", "jargon"], trickLabel: "Euphemism + Jargon",
@@ -4965,7 +4967,7 @@
               explanation: "‘teaching-assistant realignment’ softens ‘cutting TAs’ (Euphemism) using abstract admin buzzwords (Jargon Stacking)."
             },
             {
-              id: 2, chunkIndex: 3, start: 29.1,
+              id: 2, chunkIndex: 3, start: 31.6,
               phrase: "suboptimal configuration decisions were made",
               plain: "Someone on our team messed up the exam portal and lost midterm grades.",
               tricks: ["passive", "euphemism"], trickLabel: "Passive + Euphemism",
@@ -4977,7 +4979,7 @@
               explanation: "‘decisions were made’ erases WHO broke the gradebook (Passive Voice), and ‘suboptimal’ softens ‘terrible mistake’ (Euphemism)."
             },
             {
-              id: 3, chunkIndex: 5, start: 46.5,
+              id: 3, chunkIndex: 5, start: 47.9,
               phrase: "leveraging hyper-agile cross-functional synergies",
               plain: "Remaining teachers have to cover extra classes with no extra pay.",
               tricks: ["jargon"], trickLabel: "Jargon Stacking",
@@ -6598,6 +6600,7 @@
         let transcriptWanted = false;
         let useMp3 = false;
         let isBundledAudio = false;
+        let plainAudioEnabled = Boolean(cfg.defaultPlainAudioSrc);
         let mp3Url = null;
         let mp3DisplayName = "";
         let isPlaying = false;
@@ -6638,9 +6641,11 @@
 
         function activeChunks() { return audioVariant === "plain" ? cfg.plainChunks : cfg.chunks; }
         function activeBaseDuration() { return audioVariant === "plain" ? cfg.plainDuration : cfg.totalDuration; }
-        function mp3Ready() { return audioVariant === "corp" && useMp3 && Number.isFinite(audioEl.duration) && audioEl.duration > 0; }
+        function usingFileAudio() { return (audioVariant === "corp" && useMp3) || (audioVariant === "plain" && plainAudioEnabled); }
+        function activeAudioSrc() { return audioVariant === "plain" ? (plainAudioEnabled ? cfg.defaultPlainAudioSrc : "") : (useMp3 ? (mp3Url || cfg.defaultAudioSrc || "") : ""); }
+        function mp3Ready() { return usingFileAudio() && Number.isFinite(audioEl.duration) && audioEl.duration > 0; }
         function getDuration() { return mp3Ready() ? audioEl.duration : activeBaseDuration(); }
-        function timeScale() { return mp3Ready() && !isBundledAudio ? audioEl.duration / cfg.totalDuration : 1; }
+        function timeScale() { return mp3Ready() && audioVariant === "corp" && !isBundledAudio ? audioEl.duration / cfg.totalDuration : 1; }
         function getTargetTime(t) {
           if (audioVariant === "plain") {
             const pc = cfg.plainChunks[t.chunkIndex];
@@ -6839,18 +6844,24 @@
 
         function setVariant(variant) {
           if (variant === audioVariant) return;
+          cancelSpeech();
+          try { audioEl.pause(); } catch (_e) { /* ignore */ }
+          isPlaying = false;
           audioVariant = variant;
           const isPlain = variant === "plain";
           variantSwitch.dataset.variant = variant;
           btnVarCorp.setAttribute("aria-pressed", String(!isPlain));
           btnVarPlain.setAttribute("aria-pressed", String(isPlain));
           plainBadge.hidden = !isPlain;
-          if (isPlain && useMp3) {
-            sourceLabel.textContent = "Built-In Voice (Plain)";
-            btnSpeed.disabled = false;
-          } else if (!isPlain && useMp3) {
-            sourceLabel.textContent = mp3DisplayName || "♪ Custom MP3";
+          if (usingFileAudio()) {
+            const targetSrc = activeAudioSrc();
+            if (targetSrc && audioEl.getAttribute("src") !== targetSrc) {
+              audioEl.src = targetSrc;
+            }
+            audioEl.playbackRate = 1.0;
+            sourceLabel.textContent = isPlain ? (cfg.defaultPlainAudioLabel || "♪ Recorded Plain Voiceover") : (mp3DisplayName || "♪ Custom MP3");
             btnSpeed.disabled = true;
+            btnUseTts.hidden = false;
           } else {
             sourceLabel.textContent = isPlain ? "Built-In Voice (Plain)" : "Built-In Voice";
             btnSpeed.disabled = false;
@@ -6922,9 +6933,10 @@
         }
 
         function play() {
-          if (useMp3 && audioVariant === "corp") {
-            audioEl.play().then(() => { isPlaying = true; statusEl.textContent = isBundledAudio ? "Playing recorded voiceover" : "Playing custom MP3"; updateUI(); })
-              .catch(() => { statusEl.textContent = "Tap Play again to start MP3"; });
+          if (usingFileAudio()) {
+            const label = audioVariant === "plain" ? "Playing recorded plain voiceover" : (isBundledAudio ? "Playing recorded voiceover" : "Playing custom MP3");
+            audioEl.play().then(() => { isPlaying = true; statusEl.textContent = label; updateUI(); })
+              .catch(() => { statusEl.textContent = "Tap Play again to start audio"; });
             return;
           }
           isPlaying = true;
@@ -6933,9 +6945,9 @@
         }
 
         function pause() {
-          if (!isPlaying && !useMp3) { cancelSpeech(); return; }
+          if (!isPlaying && !usingFileAudio()) { cancelSpeech(); return; }
           isPlaying = false;
-          if (useMp3 && audioVariant === "corp") audioEl.pause();
+          if (usingFileAudio()) audioEl.pause();
           else cancelSpeech();
           statusEl.textContent = "Paused";
           updateUI();
@@ -6946,7 +6958,10 @@
           isPlaying = false;
           chunkIndex = 0;
           currentTime = 0;
-          if (useMp3) { audioEl.pause(); audioEl.currentTime = 0; }
+          if (audioEl.getAttribute("src")) {
+            audioEl.pause();
+            try { audioEl.currentTime = 0; } catch (_e) { /* ignore */ }
+          }
           readyWrap.hidden = true;
           statusEl.textContent = "Ready to play";
           updateUI();
@@ -6954,7 +6969,7 @@
 
         function seekToRatio(ratio) {
           const sec = Math.min(1, Math.max(0, ratio)) * getDuration();
-          if (useMp3 && audioVariant === "corp") { audioEl.currentTime = sec; currentTime = sec; updateUI(); return; }
+          if (usingFileAudio()) { audioEl.currentTime = sec; currentTime = sec; updateUI(); return; }
           const chunks = activeChunks();
           const idx = chunks.findIndex((c) => sec >= c.start && sec < c.end);
           chunkIndex = idx >= 0 ? idx : chunks.length - 1;
@@ -6993,12 +7008,13 @@
 
         function scrubBy(deltaSec) {
           const d = getDuration();
-          if (useMp3 && audioVariant === "corp") {
+          if (usingFileAudio()) {
             const target = Math.min(d, Math.max(0, currentTime + deltaSec));
             audioEl.currentTime = target;
             currentTime = target;
-            const mapped = isBundledAudio ? currentTime : (d > 0 ? (target / d) * cfg.totalDuration : 0);
-            const idx = cfg.chunks.findIndex((c) => mapped >= c.start && mapped < c.end);
+            const baseDur = activeBaseDuration();
+            const mapped = (isBundledAudio || audioVariant === "plain") ? currentTime : (d > 0 ? (target / d) * baseDur : 0);
+            const idx = activeChunks().findIndex((c) => mapped >= c.start && mapped < c.end);
             if (idx >= 0) chunkIndex = idx;
             statusEl.textContent = `${deltaSec < 0 ? "Back" : "Skipped"} ${Math.abs(deltaSec)}s → ${formatTime(target)}`;
             updateUI();
@@ -7083,7 +7099,7 @@
         });
 
         btnSpeed.addEventListener("click", () => {
-          if (useMp3 && audioVariant === "corp") return;
+          if (usingFileAudio()) return;
           speechRate = speechRate === 0.9 ? 1.0 : 0.9;
           btnSpeed.textContent = speechRate === 0.9 ? "Speed: Clear 0.9×" : "Speed: Normal 1.0×";
           btnSpeed.setAttribute("aria-pressed", String(speechRate === 0.9));
@@ -7118,6 +7134,7 @@
           pause();
           useMp3 = false;
           isBundledAudio = false;
+          plainAudioEnabled = false;
           mp3DisplayName = "";
           if (mp3Url) { URL.revokeObjectURL(mp3Url); mp3Url = null; }
           audioEl.removeAttribute("src");
@@ -7131,22 +7148,32 @@
 
         audioEl.addEventListener("loadedmetadata", updateUI);
         audioEl.addEventListener("timeupdate", () => {
-          if (!useMp3 || audioVariant !== "corp") return;
+          if (!usingFileAudio()) return;
           currentTime = audioEl.currentTime;
           const d = getDuration();
-          const mapped = isBundledAudio ? currentTime : (d > 0 ? (currentTime / d) * cfg.totalDuration : 0);
-          const idx = cfg.chunks.findIndex((c) => mapped >= c.start && mapped < c.end);
+          const baseDur = activeBaseDuration();
+          const mapped = (isBundledAudio || audioVariant === "plain") ? currentTime : (d > 0 ? (currentTime / d) * baseDur : 0);
+          const idx = activeChunks().findIndex((c) => mapped >= c.start && mapped < c.end);
           if (idx >= 0) chunkIndex = idx;
           updateProgress();
         });
-        audioEl.addEventListener("ended", () => { if (useMp3 && audioVariant === "corp") onFinished(); });
+        audioEl.addEventListener("ended", () => { if (usingFileAudio()) onFinished(); });
         audioEl.addEventListener("error", () => {
+          if (audioVariant === "plain" && plainAudioEnabled) {
+            plainAudioEnabled = false;
+            audioEl.removeAttribute("src");
+            if (!useMp3) btnUseTts.hidden = true;
+            btnSpeed.disabled = false;
+            sourceLabel.textContent = "Built-In Voice (Plain)";
+            updateUI();
+            return;
+          }
           if (!isBundledAudio) return;
           isBundledAudio = false;
           useMp3 = false;
           mp3DisplayName = "";
           audioEl.removeAttribute("src");
-          btnUseTts.hidden = true;
+          if (!plainAudioEnabled) btnUseTts.hidden = true;
           btnSpeed.disabled = false;
           sourceLabel.textContent = audioVariant === "plain" ? "Built-In Voice (Plain)" : "Built-In Voice";
           updateUI();
@@ -7190,7 +7217,7 @@
           handleBuzz,
           advancePastChunk: (targetChunkIdx) => {
             const chunks = activeChunks();
-            if (!(useMp3 && audioVariant === "corp") && chunkIndex === targetChunkIdx && chunkIndex + 1 < chunks.length) {
+            if (!usingFileAudio() && chunkIndex === targetChunkIdx && chunkIndex + 1 < chunks.length) {
               chunkIndex++;
               currentTime = chunks[chunkIndex].start;
             }
