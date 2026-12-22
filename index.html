@@ -1433,32 +1433,17 @@
     }
 
     .eq span {
-      width: 9px;
+      width: 7px;
       height: 100%;
       border-radius: 6px;
-      background: linear-gradient(to top, var(--coral) 0%, var(--marigold) 100%);
+      background: linear-gradient(to top, var(--coral) 0%, var(--marigold) 60%, var(--sage) 100%);
       transform-origin: bottom;
-      transform: scaleY(0.18);
-      transition: transform 0.3s ease;
-      animation-duration: 0.9s;
-      animation-timing-function: ease-in-out;
-      animation-iteration-count: infinite;
+      transform: scaleY(0.16);
+      transition: transform 0.14s ease-out;
+      will-change: transform;
     }
 
-    .player-card.is-playing .eq span { animation-name: eq; }
-    .eq span:nth-child(2) { animation-duration: 0.7s; animation-delay: -0.2s; }
-    .eq span:nth-child(3) { animation-duration: 1.1s; animation-delay: -0.5s; }
-    .eq span:nth-child(4) { animation-duration: 0.8s; animation-delay: -0.1s; }
-    .eq span:nth-child(5) { animation-duration: 1s; animation-delay: -0.35s; }
-    .eq span:nth-child(6) { animation-duration: 0.75s; animation-delay: -0.6s; }
-    .eq span:nth-child(7) { animation-duration: 0.95s; animation-delay: -0.25s; }
-
-    @keyframes eq {
-      0%, 100% { transform: scaleY(0.2); }
-      30% { transform: scaleY(1); }
-      60% { transform: scaleY(0.45); }
-      80% { transform: scaleY(0.8); }
-    }
+    .player-card.is-playing .eq span { transition: transform 0.08s linear; }
 
     .source-indicator {
       display: inline-flex;
@@ -3537,45 +3522,786 @@
       color: var(--sage-dark);
     }
 
-    @media (max-width: 1120px) {
-      .cal-slots { grid-template-columns: repeat(2, 1fr); }
+    /* =====================================================================
+       V7 STUDIO UPGRADES: Canvas Confetti, Classroom Tools, Modular Labs
+       ===================================================================== */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
     }
 
-    /* Compact Smart Board / 1280x720 laptop-projector density */
+    /* Modular OPT badge + Overview Preset Bar */
+    .pill-opt-tag {
+      padding: 2px 7px;
+      border-radius: var(--r-pill);
+      background-color: var(--indigo-soft);
+      border: 1px solid var(--indigo-bd);
+      color: var(--indigo-dark);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .subslide-pill[aria-current="step"] .pill-opt-tag {
+      background-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: var(--pill-active-fg);
+    }
+
+    .overview-preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background-color: var(--cream-2);
+      border: 1.5px solid var(--line);
+    }
+
+    .overview-preset-label {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-2);
+    }
+
+    .overview-preset-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .overview-preset-btn {
+      min-height: 42px;
+      padding: 6px 16px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* Classroom Tools Strip */
+    .tools-drawer {
+      max-width: 1580px;
+      margin: 8px auto 0;
+      padding: 10px 16px;
+      border-radius: var(--r-pill);
+      background-color: var(--card);
+      border: 2px solid var(--line-2);
+      box-shadow: var(--sh-1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: panelEnter 0.28s var(--spring) both;
+    }
+
+    .tools-drawer[hidden] { display: none; }
+
+    .tools-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tools-kicker {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding-left: 6px;
+    }
+
+    .tool-chip-btn {
+      min-height: 46px;
+      padding: 6px 16px;
+      font-size: 17px;
+      font-weight: 800;
+      border-radius: var(--r-pill);
+    }
+
+    .tool-chip-btn[aria-pressed="true"] {
+      background-color: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--indigo-dark);
+    }
+
+    /* Optional Team Scoreboard Bar (cleanly docked inside header — zero overlap!) */
+    .team-scoreboard {
+      max-width: 1580px;
+      margin: 8px auto 0;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      background-color: var(--card);
+      border: 2px solid var(--line-2);
+      box-shadow: var(--sh-1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      animation: panelEnter 0.28s var(--spring) both;
+    }
+
+    .team-scoreboard[hidden] { display: none; }
+
+    .team-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 16px;
+      border-radius: var(--r-pill);
+      font-weight: 900;
+    }
+
+    .team-pill.team-a {
+      background-color: var(--coral-soft);
+      border: 2px solid var(--coral-bd);
+      color: var(--coral-ink);
+    }
+
+    .team-pill.team-b {
+      background-color: var(--sage-soft);
+      border: 2px solid var(--sage-bd);
+      color: var(--sage-ink);
+    }
+
+    .team-name {
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .team-pts {
+      font-size: 26px;
+      font-variant-numeric: tabular-nums;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .team-step-btn {
+      min-height: 40px;
+      min-width: 40px;
+      padding: 2px 10px;
+      border-radius: var(--r-pill);
+      font-size: 19px;
+      font-weight: 900;
+      box-shadow: 0 3px 0 var(--lip-default);
+    }
+
+    .team-step-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip-default); }
+
+    /* Live Classroom Scratchpad Drawer */
+    .scratchpad-drawer {
+      position: fixed;
+      right: 22px;
+      bottom: 108px;
+      width: min(490px, calc(100vw - 44px));
+      z-index: 68;
+      border-radius: var(--r-lg);
+      background-color: var(--card);
+      border: 2.5px solid var(--indigo-bd-2);
+      box-shadow: var(--sh-3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: panelEnter 0.3s var(--spring) both;
+    }
+
+    .scratchpad-drawer[hidden] { display: none; }
+
+    .scratchpad-head {
+      padding: 12px 16px;
+      background-color: var(--indigo-soft);
+      border-bottom: 1.5px solid var(--indigo-bd);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .scratchpad-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--indigo-dark);
+    }
+
+    .scratchpad-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scratchpad-controls .btn {
+      min-height: 38px;
+      padding: 4px 11px;
+      font-size: 15px;
+    }
+
+    .scratchpad-textarea {
+      width: 100%;
+      min-height: 220px;
+      max-height: 50vh;
+      padding: 16px 18px;
+      border: 0;
+      resize: vertical;
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.45;
+      outline: none;
+    }
+
+    .scratchpad-foot {
+      padding: 8px 16px;
+      background-color: var(--cream-2);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Full-Screen Blackout / Eyes Up Pause Overlay */
+    .blackout-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: radial-gradient(circle at 50% 35%, #2B2320 0%, #15110F 72%, #0E0B0A 100%);
+      color: #F5EFE8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 40px 28px;
+      text-align: center;
+      cursor: pointer;
+      animation: fadeIn 0.24s ease both;
+    }
+
+    .blackout-overlay[hidden] { display: none; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .blackout-kicker {
+      padding: 8px 20px;
+      border-radius: var(--r-pill);
+      background-color: rgba(242, 173, 50, 0.16);
+      border: 1.5px solid rgba(242, 173, 50, 0.45);
+      color: #FCD582;
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .blackout-heading {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(44px, 5.4vw, 76px);
+      font-weight: 800;
+      line-height: 1.12;
+      color: #FAF6F0;
+      max-width: 980px;
+    }
+
+    .blackout-modes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .blackout-mode-btn {
+      min-height: 54px;
+      padding: 10px 22px;
+      border-radius: var(--r-pill);
+      border: 2px solid rgba(245, 239, 232, 0.25);
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #F5EFE8;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .blackout-mode-btn[aria-pressed="true"] {
+      background-color: #F2AD32;
+      border-color: #F2AD32;
+      color: #1B1715;
+    }
+
+    .blackout-hint {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #B5A89E;
+    }
+
+    /* =====================================================================
+       NEW ACTIVITY 1D: REAL OR FAKE JARGON?
+       ===================================================================== */
+    .rf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .rf-card {
+      padding: 15px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: cardIn 0.5s var(--spring) backwards;
+      animation-delay: calc(var(--i, 0) * 65ms + 60ms);
+    }
+
+    .rf-phrase {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.24;
+      color: var(--ink);
+    }
+
+    .rf-vote-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .rf-vote-btn {
+      min-height: 50px;
+      font-size: 18px;
+      font-weight: 900;
+      border-radius: 16px;
+    }
+
+    .rf-vote-btn.is-right {
+      background-color: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-ink);
+      box-shadow: 0 5px 0 var(--sage-lip);
+    }
+
+    .rf-vote-btn.is-wrong {
+      background-color: var(--coral-soft);
+      border-color: var(--coral);
+      color: var(--coral-ink);
+      box-shadow: 0 5px 0 var(--coral-lip);
+    }
+
+    .rf-reveal {
+      padding: 14px 18px;
+      border-radius: 16px;
+      background-color: var(--cream-2);
+      border: 1.5px solid var(--line-2);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink-2);
+    }
+
+    .rf-reveal strong { color: var(--ink); }
+
+    /* =====================================================================
+       NEW ACTIVITY 1E & L3-1B: TONE THERMOMETER / CREDIBILITY LADDER
+       ===================================================================== */
+    .thermo-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .thermo-scale-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .thermo-rung {
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 18px;
+      font-weight: 900;
+      text-align: center;
+      border: 2px solid var(--line-2);
+    }
+
+    .thermo-rung[data-rank="1"] { background-color: var(--sage-soft); border-color: var(--sage-bd); color: var(--sage-ink); }
+    .thermo-rung[data-rank="2"] { background-color: var(--marigold-soft); border-color: var(--marigold-bd); color: var(--marigold-ink); }
+    .thermo-rung[data-rank="3"] { background-color: var(--coral-soft); border-color: var(--coral-bd); color: var(--coral-ink); }
+    .thermo-rung[data-rank="4"] { background-color: var(--indigo-soft); border-color: var(--indigo-bd); color: var(--indigo-dark); }
+
+    .thermo-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .thermo-card {
+      padding: 20px 24px;
+      border-radius: var(--r-lg);
+      border: 2.5px solid var(--line-2);
+      background-color: var(--card);
+      color: var(--ink);
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: 0 6px 0 var(--line-2);
+      transition: transform 0.09s ease, box-shadow 0.09s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .thermo-card:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--line-2); }
+
+    .thermo-card[data-picked="1"] { border-color: var(--sage); background-color: var(--sage-soft); box-shadow: 0 6px 0 var(--sage-lip); }
+    .thermo-card[data-picked="2"] { border-color: var(--marigold); background-color: var(--marigold-soft); box-shadow: 0 6px 0 var(--marigold-lip); }
+    .thermo-card[data-picked="3"] { border-color: var(--coral); background-color: var(--coral-soft); box-shadow: 0 6px 0 var(--coral-lip); }
+    .thermo-card[data-picked="4"] { border-color: var(--indigo); background-color: var(--indigo-soft); box-shadow: 0 6px 0 var(--indigo-dark); }
+
+    .thermo-badge {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background-color: var(--cream-2);
+      border: 2px solid var(--line-2);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .thermo-card[data-picked="1"] .thermo-badge { background-color: var(--sage); border-color: var(--sage); color: #FFFFFF; }
+    .thermo-card[data-picked="2"] .thermo-badge { background-color: var(--marigold); border-color: var(--marigold); color: #231F20; }
+    .thermo-card[data-picked="3"] .thermo-badge { background-color: var(--coral); border-color: var(--coral); color: #FFFFFF; }
+    .thermo-card[data-picked="4"] .thermo-badge { background-color: var(--indigo); border-color: var(--indigo); color: #FFFFFF; }
+
+    .thermo-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .thermo-status {
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .thermo-card.is-correct-rank .thermo-status { color: var(--sage-dark); }
+    .thermo-card.is-wrong-rank .thermo-status { color: var(--coral-dark); }
+
+    /* =====================================================================
+       NEW ACTIVITY 4C: EMAIL DETOX (LIVE REDLINER)
+       ===================================================================== */
+    .honesty-wrap {
+      padding: 13px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .honesty-label {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .honesty-track {
+      flex: 1 1 320px;
+      height: 28px;
+      border-radius: var(--r-pill);
+      background-color: var(--cream-2);
+      border: 1.5px solid var(--line-2);
+      overflow: hidden;
+      box-shadow: inset 0 2px 5px var(--inset-shadow);
+    }
+
+    .honesty-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--r-pill);
+      background: linear-gradient(90deg, var(--coral) 0%, var(--marigold) 48%, var(--sage) 100%);
+      transition: width 0.45s var(--spring);
+    }
+
+    .honesty-pct {
+      font-size: 26px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--sage-dark);
+      min-width: 72px;
+      text-align: right;
+    }
+
+    .email-shell {
+      overflow: hidden;
+    }
+
+    .email-meta {
+      padding: 16px 26px;
+      background-color: var(--cream-2);
+      border-bottom: 1.5px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 24px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .email-meta strong { color: var(--ink); font-weight: 900; }
+
+    .email-body {
+      padding: 20px 26px;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .email-body p { margin: 0; }
+
+    .detox-btn {
+      display: inline;
+      padding: 3px 12px;
+      margin: 0 2px;
+      border-radius: 12px;
+      border: 2px dashed var(--coral);
+      background-color: var(--coral-soft);
+      color: var(--coral-ink);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.1s ease;
+    }
+
+    .detox-btn:active { transform: scale(0.98); }
+
+    .detox-btn.is-detoxed {
+      border-style: solid;
+      border-color: var(--sage);
+      background-color: var(--sage-soft);
+      color: var(--sage-ink);
+    }
+
+    .detox-strike {
+      text-decoration: line-through;
+      opacity: 0.65;
+      font-size: 0.84em;
+      margin-right: 8px;
+    }
+
+    /* =====================================================================
+       NEW ACTIVITY 4D: SPIN-OFF SHOWDOWN (HOT SEAT)
+       ===================================================================== */
+    .showdown-card {
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+      align-items: center;
+    }
+
+    .showdown-topic {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 2.4vw, 34px);
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--ink);
+      max-width: 1020px;
+    }
+
+    .showdown-roles {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .role-box {
+      padding: 15px 20px;
+      border-radius: var(--r-lg);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .role-box.role-a {
+      background-color: var(--coral-soft);
+      border: 2px solid var(--coral-bd);
+      color: var(--coral-ink);
+    }
+
+    .role-box.role-b {
+      background-color: var(--sage-soft);
+      border: 2px solid var(--sage-bd);
+      color: var(--sage-ink);
+    }
+
+    .role-kicker {
+      font-size: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .role-desc {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .showdown-controls {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .showdown-clock {
+      font-size: 46px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      padding: 8px 26px;
+      border-radius: var(--r-md);
+      background-color: var(--cream-2);
+      border: 2px solid var(--line-2);
+      color: var(--ink);
+    }
+
+    .showdown-clock.warn { color: var(--marigold-dark); border-color: var(--marigold); }
+    .showdown-clock.danger { color: var(--coral-dark); border-color: var(--coral); }
+
+    /* =====================================================================
+       NEW ACTIVITY L2-1B: CLICKBAIT SPEED VOTE
+       ===================================================================== */
+    .bias-vote-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .bias-vote-card {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bias-vote-headline {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .bias-vote-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .bias-vote-btn {
+      min-height: 52px;
+      padding: 6px 10px;
+      font-size: 16px;
+      font-weight: 900;
+      border-radius: 14px;
+    }
+
+    @media (max-width: 1120px) {
+      .cal-slots { grid-template-columns: repeat(2, 1fr); }
+      .rf-grid, .thermo-list, .showdown-roles, .bias-vote-grid, .email-meta { grid-template-columns: 1fr; }
+      .thermo-scale-bar { grid-template-columns: repeat(2, 1fr); }
+      .header-top { flex-wrap: wrap; gap: 8px; }
+      .header-top-actions { flex-wrap: wrap; gap: 6px; }
+      .header-top-actions .btn { min-height: 44px; padding: 5px 11px; font-size: 15px; }
+      .brand-title { font-size: 22px; }
+      .brand-subtitle { display: none; }
+      .tablist { gap: 4px; }
+      .tablist [role="tab"] { font-size: 15px; padding: 8px 10px; min-height: 44px; }
+      .subslide-row { flex-wrap: wrap; gap: 6px; }
+      .subslide-pill { min-height: 40px; padding: 5px 11px; font-size: 14px; }
+      .markers-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Compact Smart Board / 1366x768 & 1280x720 laptop-projector density */
     @media (max-width: 1366px), (max-height: 820px) {
-      .app-header { padding: 10px 18px 8px; }
-      .brand-title { font-size: 28px; }
-      .brand-sub { font-size: 14px; }
+      .app-header { padding: 8px 16px 8px; }
+      .header-top-actions .btn { min-height: 46px; padding: 6px 14px; font-size: 16px; }
+      .brand-title { font-size: 26px; }
+      .brand-sub, .brand-subtitle { font-size: 13px; }
       .panel-header { padding: 14px 20px; gap: 12px; }
-      .panel-title { font-size: 28px; }
-      .panel-lead { font-size: 19px; }
+      .panel-title { font-size: 26px; }
+      .panel-lead { font-size: 18px; }
       .player-card { padding: 16px 20px; gap: 14px; }
       .progress-track { height: 28px; }
-      .marker-btn { min-height: 62px; padding: 8px 12px; }
+      .marker-btn { min-height: 60px; padding: 8px 12px; }
       .marker-title { font-size: 18px; }
       .marker-status { font-size: 15px; }
       .gist-card { padding: 14px 18px; }
-      .gist-text { font-size: 21px; }
-      .gist-questions { font-size: 18px; }
-      .btn-play, .scrub-btn { min-height: 54px; font-size: 19px; }
-      .time-readout { font-size: 26px; }
-      .cal-slot-btn { min-height: 56px; padding: 8px 10px; }
+      .gist-text { font-size: 20px; }
+      .gist-questions { font-size: 17px; }
+      .btn-play, .scrub-btn { min-height: 52px; font-size: 18px; }
+      .time-readout { font-size: 24px; }
+      .cal-slot-btn { min-height: 54px; padding: 8px 10px; }
       .cal-slot-time { font-size: 19px; }
       .presenter-bar { padding: 10px 16px; }
       .cs-alert-dock { padding: 10px 18px 12px; }
-      .btn-cs-alert { min-height: 62px; font-size: 22px; }
+      .btn-cs-alert { min-height: 60px; font-size: 22px; }
       .tab-bar { gap: 8px; }
-      .tab-btn { min-height: 46px; font-size: 16px; padding: 6px 14px; }
+      .tab-btn { min-height: 44px; font-size: 16px; padding: 6px 12px; }
       .overview-tile { padding: 8px 12px; gap: 5px; }
       .overview-cue { font-size: 13px; }
       .overview-tile-title { font-size: 17px; }
       .dialog-body { padding: 14px 22px; gap: 12px; }
-      .quiz-option { min-height: 56px; font-size: 19px; }
-      .trick-option { min-height: 54px; font-size: 18px; }
+      .quiz-option { min-height: 54px; font-size: 18px; }
+      .trick-option { min-height: 52px; font-size: 18px; }
       .hub-grid { gap: 18px; }
-      .lesson-card-title { font-size: 25px; }
-      .lesson-card-hook { font-size: 18px; }
-      .lesson-launch-btn { min-height: 56px; }
+      .lesson-card-title { font-size: 24px; }
+      .lesson-card-hook { font-size: 17px; }
+      .lesson-launch-btn { min-height: 54px; }
+      .email-body { font-size: 21px; padding: 18px 22px; }
+      .rf-phrase, .thermo-text { font-size: 22px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3611,6 +4337,14 @@
       </div>
 
       <div class="header-top-actions">
+        <button type="button" id="btn-sfx-toggle" class="btn" aria-pressed="true" aria-label="Toggle UI sound effects">
+          <span id="sfx-toggle-label">🔊 SFX: On</span>
+        </button>
+
+        <button type="button" id="btn-tools-toggle" class="btn" aria-expanded="false" aria-controls="tools-drawer" aria-label="Classroom tools">
+          <span>🧰 Tools</span>
+        </button>
+
         <button type="button" id="btn-theme-toggle" class="btn" aria-pressed="false" aria-label="Switch color theme">
           <span id="theme-toggle-label">🌙 Dark</span>
         </button>
@@ -3636,6 +4370,34 @@
       </div>
     </div>
 
+    <div class="tools-drawer" id="tools-drawer" hidden>
+      <div class="tools-group">
+        <span class="tools-kicker">Classroom Utilities</span>
+        <button type="button" class="btn tool-chip-btn" id="btn-tool-teams" aria-pressed="false">🏆 Team Scoreboard</button>
+        <button type="button" class="btn tool-chip-btn" id="btn-tool-scratchpad" aria-pressed="false">📝 Live Scratchpad</button>
+        <button type="button" class="btn tool-chip-btn" id="btn-tool-blackout" aria-pressed="false">⬛ Eyes Up / Blackout (B)</button>
+      </div>
+      <span class="tools-kicker">Tip: Press B anytime to dim the board</span>
+    </div>
+
+    <!-- Optional Team Scoreboard Bar (cleanly docked below header bar) -->
+    <aside class="team-scoreboard" id="team-scoreboard" aria-label="Team scoreboard" hidden>
+      <div class="team-pill team-a">
+        <span class="team-name">Team A</span>
+        <button type="button" class="btn team-step-btn" id="btn-team-a-minus" aria-label="Subtract point from Team A">−</button>
+        <span class="team-pts" id="team-a-score">0</span>
+        <button type="button" class="btn team-step-btn" id="btn-team-a-plus" aria-label="Add point to Team A">+</button>
+      </div>
+      <div class="team-pill team-b">
+        <span class="team-name">Team B</span>
+        <button type="button" class="btn team-step-btn" id="btn-team-b-minus" aria-label="Subtract point from Team B">−</button>
+        <span class="team-pts" id="team-b-score">0</span>
+        <button type="button" class="btn team-step-btn" id="btn-team-b-plus" aria-label="Add point to Team B">+</button>
+      </div>
+      <button type="button" class="btn btn-sm" id="btn-team-reset" aria-label="Reset team scores">↺</button>
+      <button type="button" class="btn btn-sm" id="btn-team-close" aria-label="Hide team scoreboard">✕</button>
+    </aside>
+
     <div class="tabs-row" data-lesson-only>
       <div class="tab-track" id="tab-track">
         <span class="tab-pill" id="tab-pill" aria-hidden="true"></span>
@@ -3658,7 +4420,7 @@
         <h2 class="hub-hero-title">Pick a lesson for today's <em>Smart Board</em> session</h2>
         <p class="hub-hero-sub">Built-in Web Speech audio, bilingual spin/plain variants, live decoding buzzers, and zero external dependencies.</p>
       </div>
-      <span class="pace-pill">🎧 3 Lessons · ~56 min total</span>
+      <span class="pace-pill">🎧 3 Lessons · 20–50 min modular</span>
     </div>
 
     <div class="hub-toolbar">
@@ -3690,25 +4452,25 @@
     <section class="slide-panel" id="slide-1A" data-slide="1A" data-stage="1" aria-label="Slide 1A: Cover">
       <div class="panel-inner">
         <div class="card cover-card">
-          <span class="cover-kicker">C1 English Listening · ~20 Min Lesson</span>
+          <span class="cover-kicker">C1 English Listening · 20–50 Min Modular Deck</span>
           <h2 class="cover-title">The <em>CS</em> Decoder</h2>
           <p class="cover-subtitle">Reading Between the Lines of Corporate &amp; Admin Doublespeak</p>
 
           <div class="roadmap-grid">
             <div class="roadmap-item" style="--i: 0">
-              <span class="roadmap-num">Stage 1–2 · ~6 min</span>
+              <span class="roadmap-num">Stage 1–2 · PRE</span>
               <h3 class="roadmap-title">Warm-Up &amp; 3 Rules</h3>
-              <p class="roadmap-desc">Decode real admin &amp; workplace euphemisms and spot the 3 tricks.</p>
+              <p class="roadmap-desc">Predictions, 8 Flip Cards, plus optional Real/Fake Jargon &amp; Tone Thermometer.</p>
             </div>
             <div class="roadmap-item" style="--i: 1">
-              <span class="roadmap-num">Stage 3 · ~8 min</span>
-              <h3 class="roadmap-title">Listen &amp; Decode</h3>
-              <p class="roadmap-desc">Catch hidden bad news live across a Faculty Meeting &amp; Campus LMS Call.</p>
+              <span class="roadmap-num">Stage 3 · WHILE</span>
+              <h3 class="roadmap-title">4 Listening Tracks</h3>
+              <p class="roadmap-desc">Dean's Meeting (MP3), Campus LMS, plus Startup Layoff &amp; Airline Delay tracks.</p>
             </div>
             <div class="roadmap-item" style="--i: 2">
-              <span class="roadmap-num">Stage 4 · ~6 min</span>
-              <h3 class="roadmap-title">PR Spin Lab</h3>
-              <p class="roadmap-desc">Spin a campus crisis in 30 seconds and rewrite blunt truths.</p>
+              <span class="roadmap-num">Stage 4 · POST</span>
+              <h3 class="roadmap-title">Spin Lab &amp; Detox</h3>
+              <p class="roadmap-desc">1-Min Roleplay Spinner, 5 Rewrites, Live Email Detox, and Hot Seat Showdown.</p>
             </div>
           </div>
 
@@ -3777,6 +4539,65 @@
         </div>
 
         <div class="warmup-grid" id="warmup-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 1D: REAL OR FAKE JARGON? (OPT) ==================== -->
+    <section class="slide-panel" id="slide-1D" data-slide="1D" data-stage="1" aria-label="Slide 1D: Real or Fake Jargon" hidden>
+      <div class="panel-inner">
+        <div class="card panel-header">
+          <div class="panel-title-group">
+            <div class="title-row">
+              <span class="slide-tag">Slide 1D · Optional</span>
+              <span class="skill-pill" data-stage="pre">PRE · Spot the Lie</span>
+              <h2 class="panel-title">Real Corporate Jargon or Totally Made Up?</h2>
+              <span class="pace-pill">⏱ ~3 min</span>
+            </div>
+            <p class="panel-lead">Vote as a class on each absurd phrase — is it real office English or invented nonsense?</p>
+          </div>
+          <div class="header-actions">
+            <span class="stat-pill stat-pill-sage" id="rf-counter">Score <strong>0</strong> / 6</span>
+            <button type="button" class="btn" id="btn-rf-reset">↺ Reset</button>
+            <button type="button" class="btn teacher-note-btn" data-note-toggle aria-expanded="false" aria-controls="tn-1D">📋 Teacher Note</button>
+          </div>
+          <div class="teacher-note-wrap" id="tn-1D"><div class="teacher-note-inner"><div class="teacher-note-box"><strong>Optional energizer:</strong> Great icebreaker for 45–50 min lessons. Have students stand up for “Real” or stay seated for “Fake” before you tap each vote!</div></div></div>
+        </div>
+        <div class="rf-grid" id="rf-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 1E: TONE THERMOMETER (OPT) ==================== -->
+    <section class="slide-panel" id="slide-1E" data-slide="1E" data-stage="1" aria-label="Slide 1E: Tone Thermometer" hidden>
+      <div class="panel-inner">
+        <div class="card panel-header">
+          <div class="panel-title-group">
+            <div class="title-row">
+              <span class="slide-tag">Slide 1E · Optional</span>
+              <span class="skill-pill" data-stage="pre">PRE · Register Scale</span>
+              <h2 class="panel-title">Tone Thermometer: Honest → Peak Spin</h2>
+              <span class="pace-pill">⏱ ~3 min</span>
+            </div>
+            <p class="panel-lead" id="thermo-lead">Tap the 4 statements in order from 1 (Brutally Honest) to 4 (Peak Corporate Spin).</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn" id="btn-thermo-set">Switch Topic (1 / 2)</button>
+            <button type="button" class="btn btn-sage" id="btn-thermo-check">✓ Check Order</button>
+            <button type="button" class="btn" id="btn-thermo-reset">↺ Reset</button>
+            <button type="button" class="btn teacher-note-btn" data-note-toggle aria-expanded="false" aria-controls="tn-1E">📋 Teacher Note</button>
+          </div>
+          <div class="teacher-note-wrap" id="tn-1E"><div class="teacher-note-inner"><div class="teacher-note-box"><strong>Why this works:</strong> Builds pragmatic sensitivity to register gradients — notice how Level 2 sounds polite, Level 3 hides blame, and Level 4 sounds celebratory while delivering bad news.</div></div></div>
+        </div>
+
+        <div class="thermo-shell">
+          <div class="thermo-scale-bar" aria-hidden="true">
+            <div class="thermo-rung" data-rank="1">1 · Brutally Honest</div>
+            <div class="thermo-rung" data-rank="2">2 · Polite Direct</div>
+            <div class="thermo-rung" data-rank="3">3 · Softened Spin</div>
+            <div class="thermo-rung" data-rank="4">4 · Peak Corporate Fog</div>
+          </div>
+          <div class="thermo-list" id="thermo-list"></div>
+          <div class="alert-feedback" id="thermo-feedback" role="status" aria-live="polite" hidden></div>
+        </div>
       </div>
     </section>
 
@@ -4006,6 +4827,16 @@
       <div class="panel-inner" id="track-mount-2"></div>
     </section>
 
+    <!-- ==================== SLIDE 3C: LISTENING TRACK 3 (OPT) ==================== -->
+    <section class="slide-panel" id="slide-3C" data-slide="3C" data-stage="3" aria-label="Slide 3C: Track 3 Startup All-Hands Layoff Call" hidden>
+      <div class="panel-inner" id="track-mount-5"></div>
+    </section>
+
+    <!-- ==================== SLIDE 3D: LISTENING TRACK 4 (OPT) ==================== -->
+    <section class="slide-panel" id="slide-3D" data-slide="3D" data-stage="3" aria-label="Slide 3D: Track 4 Airline Gate 6-Hour Delay" hidden>
+      <div class="panel-inner" id="track-mount-6"></div>
+    </section>
+
     <!-- ==================== SLIDE 4A: SCENARIO SPINNER + BUZZWORDS + TIMER ==================== -->
     <section class="slide-panel" id="slide-4A" data-slide="4A" data-stage="4" aria-label="Slide 4A: Scenario Spinner and Buzzword Bank" hidden>
       <div class="panel-inner">
@@ -4100,18 +4931,100 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 4C: EXIT TICKET & TOTAL SCORE ==================== -->
-    <section class="slide-panel" id="slide-4C" data-slide="4C" data-stage="4" aria-label="Slide 4C: Exit Ticket and Wrap-Up" hidden>
+    <!-- ==================== SLIDE 4C: EMAIL DETOX (LIVE REDLINER, OPT) ==================== -->
+    <section class="slide-panel" id="slide-4C" data-slide="4C" data-stage="4" aria-label="Slide 4C: Email Detox Live Redliner" hidden>
       <div class="panel-inner">
         <div class="card panel-header">
           <div class="panel-title-group">
             <div class="title-row">
-              <span class="slide-tag">Slide 4C</span>
+              <span class="slide-tag">Slide 4C · Optional</span>
+              <span class="skill-pill" data-stage="post">POST · Live Redliner</span>
+              <h2 class="panel-title">Email Detox: Fix the Corporate Memo</h2>
+              <span class="pace-pill">⏱ ~4 min</span>
+            </div>
+            <p class="panel-lead">Tap each highlighted corporate phrase inside the email to strip the spin and push the Honesty Meter to 100%.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn" id="btn-detox-switch">Switch Email (1 / 2)</button>
+            <button type="button" class="btn btn-sage" id="btn-detox-all">Detox All</button>
+            <button type="button" class="btn" id="btn-detox-reset">↺ Reset</button>
+            <button type="button" class="btn teacher-note-btn" data-note-toggle aria-expanded="false" aria-controls="tn-4C">📋 Teacher Note</button>
+          </div>
+          <div class="teacher-note-wrap" id="tn-4C"><div class="teacher-note-inner"><div class="teacher-note-box"><strong>Micro-teaching cue:</strong> Have a student read the red phrase aloud and shout their own blunt translation BEFORE you tap it on the board!</div></div></div>
+        </div>
+
+        <div class="card honesty-wrap">
+          <span class="honesty-label">🧪 Honesty Meter</span>
+          <div class="honesty-track" role="progressbar" id="honesty-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="honesty-fill" id="honesty-fill"></div>
+          </div>
+          <span class="honesty-pct" id="honesty-pct">0%</span>
+        </div>
+
+        <div class="card email-shell">
+          <div class="email-meta" id="detox-meta"></div>
+          <div class="email-body" id="detox-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4D: SPIN-OFF SHOWDOWN (HOT SEAT, OPT) ==================== -->
+    <section class="slide-panel" id="slide-4D" data-slide="4D" data-stage="4" aria-label="Slide 4D: Spin-Off Showdown" hidden>
+      <div class="panel-inner">
+        <div class="card panel-header">
+          <div class="panel-title-group">
+            <div class="title-row">
+              <span class="slide-tag">Slide 4D · Optional</span>
+              <span class="skill-pill" data-stage="post">POST · Hot Seat Debate</span>
+              <h2 class="panel-title">Spin-Off Showdown: PR vs. Plain English</h2>
+              <span class="pace-pill">⏱ ~5 min</span>
+            </div>
+            <p class="panel-lead">One team delivers the smooth corporate spin while the other team cross-examines them in blunt English.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" id="btn-showdown-next">Next Matchup →</button>
+            <button type="button" class="btn teacher-note-btn" data-note-toggle aria-expanded="false" aria-controls="tn-4D">📋 Teacher Note</button>
+          </div>
+          <div class="teacher-note-wrap" id="tn-4D"><div class="teacher-note-inner"><div class="teacher-note-box"><strong>Competition mode:</strong> Toggle 🏆 Team Scoreboard in 🧰 Tools — awarding a point here updates the live scoreboard automatically!</div></div></div>
+        </div>
+
+        <div class="card showdown-card">
+          <span class="quote-badge" id="showdown-badge">Matchup 1 of 6</span>
+          <h3 class="showdown-topic" id="showdown-topic"></h3>
+          <div class="showdown-roles">
+            <div class="role-box role-a">
+              <span class="role-kicker">🔥 Team A · The Spin Doctor</span>
+              <p class="role-desc" id="showdown-role-a"></p>
+            </div>
+            <div class="role-box role-b">
+              <span class="role-kicker">🔎 Team B · The Blunt Translator</span>
+              <p class="role-desc" id="showdown-role-b"></p>
+            </div>
+          </div>
+          <div class="showdown-controls">
+            <div class="showdown-clock" id="showdown-clock">0:45</div>
+            <button type="button" class="btn btn-sage" id="btn-sd-start">▶ Start 45s</button>
+            <button type="button" class="btn btn-marigold" id="btn-sd-pause">❚❚ Pause</button>
+            <button type="button" class="btn" id="btn-sd-reset">↺ Reset</button>
+            <button type="button" class="btn btn-coral" id="btn-sd-award-a">🏆 +1 Team A</button>
+            <button type="button" class="btn btn-sage" id="btn-sd-award-b">🏆 +1 Team B</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4E: EXIT TICKET & TOTAL SCORE ==================== -->
+    <section class="slide-panel" id="slide-4E" data-slide="4E" data-stage="4" aria-label="Slide 4E: Exit Ticket and Wrap-Up" hidden>
+      <div class="panel-inner">
+        <div class="card panel-header">
+          <div class="panel-title-group">
+            <div class="title-row">
+              <span class="slide-tag">Slide 4E</span>
               <span class="skill-pill" data-stage="post">POST · Reflection</span>
               <h2 class="panel-title">Exit Ticket &amp; Wrap-Up</h2>
               <span class="pace-pill">⏱ ~1 min</span>
             </div>
-            <p class="panel-lead">Two quick reflections, then celebrate the class score across both calls.</p>
+            <p class="panel-lead">Two quick reflections, then celebrate the class score across all decoded tracks.</p>
           </div>
         </div>
 
@@ -4124,14 +5037,14 @@
           <div class="card reflection-card">
             <span class="reflection-badge">Reflection 2</span>
             <h3 class="reflection-q">Where do you hear this outside work?</h3>
-            <p class="reflection-sub">Dean emails, campus memos, syllabus updates, politics, or ads?</p>
+            <p class="reflection-sub">Campus memos, airline gates, apology emails, politics, or ads?</p>
           </div>
         </div>
 
         <div class="card finish-card">
           <button type="button" class="btn btn-sage btn-lg" id="btn-finish-score">🏆 Finish &amp; Show Total Score</button>
 
-          <div class="scoreboard-grid" id="final-scoreboard" hidden>
+          <div class="scoreboard-grid" id="final-scoreboard" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));" hidden>
             <div class="score-tile">
               <span class="score-tile-label">Track 1 · Dean</span>
               <span class="score-tile-value" id="final-t1">0 / 10</span>
@@ -4139,6 +5052,14 @@
             <div class="score-tile">
               <span class="score-tile-label">Track 2 · LMS</span>
               <span class="score-tile-value" id="final-t2">0 / 10</span>
+            </div>
+            <div class="score-tile" id="tile-final-t3" hidden>
+              <span class="score-tile-label">Track 3 · Startup</span>
+              <span class="score-tile-value" id="final-t3">0 / 10</span>
+            </div>
+            <div class="score-tile" id="tile-final-t4" hidden>
+              <span class="score-tile-label">Track 4 · Airline</span>
+              <span class="score-tile-value" id="final-t4">0 / 10</span>
             </div>
             <div class="score-tile">
               <span class="score-tile-label">Spot Check Drill</span>
@@ -4179,6 +5100,27 @@
           <div class="teacher-note-wrap" id="tn-L2-1A"><div class="teacher-note-inner"><div class="teacher-note-box"><strong>Micro-teaching cue:</strong> Have candidates underline the single verb or adjective doing the emotional heavy lifting before flipping each card.</div></div></div>
         </div>
         <div class="l-warmup-grid-6" id="l2-warmup-grid"></div>
+      </div>
+    </section>
+
+    <section class="slide-panel" id="slide-L2-1B" data-slide="L2-1B" data-stage="1" aria-label="Lesson 2 Slide 1B: Clickbait Speed Vote" hidden>
+      <div class="panel-inner">
+        <div class="card panel-header">
+          <div class="panel-title-group">
+            <div class="title-row">
+              <span class="slide-tag">L2 · 1B · Optional</span>
+              <span class="skill-pill" data-stage="pre">PRE · Rapid Bias Vote</span>
+              <h2 class="panel-title">Clickbait Speed Vote: Which Bias Trick?</h2>
+              <span class="pace-pill">⏱ ~3 min</span>
+            </div>
+            <p class="panel-lead">Before reading the rules: vote on which bias move is powering each real-style headline.</p>
+          </div>
+          <div class="header-actions">
+            <span class="stat-pill stat-pill-sage" id="l2-vote-counter">Voted <strong>0</strong> / 4</span>
+            <button type="button" class="btn" id="btn-l2-vote-reset">↺ Reset</button>
+          </div>
+        </div>
+        <div class="bias-vote-grid" id="l2-vote-grid"></div>
       </div>
     </section>
 
@@ -4353,6 +5295,36 @@
             <button type="button" class="btn btn-marigold" id="btn-l3-pred-hint" aria-expanded="false">💡 Reveal Red Flag</button>
             <button type="button" class="btn btn-primary" id="btn-l3-pred-next">Next Claim →</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide-panel" id="slide-L3-1B" data-slide="L3-1B" data-stage="1" aria-label="Lesson 3 Slide 1B: Source Credibility Ladder" hidden>
+      <div class="panel-inner">
+        <div class="card panel-header">
+          <div class="panel-title-group">
+            <div class="title-row">
+              <span class="slide-tag">L3 · 1B · Optional</span>
+              <span class="skill-pill" data-stage="pre">PRE · Evidence Ranking</span>
+              <h2 class="panel-title">Source Credibility Ladder: Rumor → Proof</h2>
+              <span class="pace-pill">⏱ ~3 min</span>
+            </div>
+            <p class="panel-lead">Tap the 4 sources in order from 1 (Weakest Rumor) to 4 (Strongest Primary Proof).</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-sage" id="btn-l3-ladder-check">✓ Check Order</button>
+            <button type="button" class="btn" id="btn-l3-ladder-reset">↺ Reset</button>
+          </div>
+        </div>
+        <div class="thermo-shell">
+          <div class="thermo-scale-bar" aria-hidden="true">
+            <div class="thermo-rung" data-rank="3">1 · Pure Rumor</div>
+            <div class="thermo-rung" data-rank="2">2 · Hearsay / Viral Clip</div>
+            <div class="thermo-rung" data-rank="4">3 · Secondary Report</div>
+            <div class="thermo-rung" data-rank="1">4 · Primary Proof</div>
+          </div>
+          <div class="thermo-list" id="l3-ladder-list"></div>
+          <div class="alert-feedback" id="l3-ladder-feedback" role="status" aria-live="polite" hidden></div>
         </div>
       </div>
     </section>
@@ -4573,8 +5545,40 @@
     </div>
   </div>
 
-  <!-- Page-level confetti layer -->
+  <!-- Page-level confetti canvas + fallback layer -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
   <div class="page-confetti" id="page-confetti" aria-hidden="true"></div>
+
+  <!-- Collapsible Live Classroom Scratchpad -->
+  <aside class="scratchpad-drawer" id="scratchpad-drawer" aria-label="Live board scratchpad" hidden>
+    <div class="scratchpad-head">
+      <span class="scratchpad-title">📝 Live Student Phrases</span>
+      <div class="scratchpad-controls">
+        <button type="button" class="btn" id="btn-pad-smaller" aria-label="Smaller text">A−</button>
+        <button type="button" class="btn" id="btn-pad-larger" aria-label="Larger text">A+</button>
+        <button type="button" class="btn" id="btn-pad-copy">Copy</button>
+        <button type="button" class="btn" id="btn-pad-clear">Clear</button>
+        <button type="button" class="btn" id="btn-pad-close" aria-label="Close scratchpad">✕</button>
+      </div>
+    </div>
+    <textarea class="scratchpad-textarea" id="scratchpad-text" placeholder="Type student phrases, rewrites, or new vocabulary live on the board…"></textarea>
+    <div class="scratchpad-foot">
+      <span id="scratchpad-status">Saved automatically on this device</span>
+      <span>Keys paused while typing</span>
+    </div>
+  </aside>
+
+  <!-- Full-Screen Blackout / Eyes Up Overlay -->
+  <div class="blackout-overlay" id="blackout-overlay" role="region" aria-label="Classroom pause screen" hidden>
+    <span class="blackout-kicker">Board Paused</span>
+    <h2 class="blackout-heading" id="blackout-heading">Eyes on the teacher · Discuss in pairs</h2>
+    <div class="blackout-modes" id="blackout-modes">
+      <button type="button" class="blackout-mode-btn" data-blackout-msg="Eyes on the teacher · Discuss in pairs" aria-pressed="true">💬 Discuss in pairs</button>
+      <button type="button" class="blackout-mode-btn" data-blackout-msg="Eyes up here · Quick class debrief" aria-pressed="false">👀 Eyes on teacher</button>
+      <button type="button" class="blackout-mode-btn" data-blackout-msg="30 seconds · Plan your plain-English translation" aria-pressed="false">⏱ Think time</button>
+    </div>
+    <p class="blackout-hint">Tap anywhere or press B / Esc to resume the board</p>
+  </div>
 
   <!-- Hidden file picker shared by custom MP3 buttons -->
   <input type="file" id="mp3-file-input" accept="audio/*" hidden>
@@ -4582,6 +5586,8 @@
   <audio id="custom-audio-2" preload="metadata"></audio>
   <audio id="custom-audio-3" preload="metadata"></audio>
   <audio id="custom-audio-4" preload="metadata"></audio>
+  <audio id="custom-audio-5" preload="metadata"></audio>
+  <audio id="custom-audio-6" preload="metadata"></audio>
 
   <!-- ==================== DECODE CHALLENGE MODAL ==================== -->
   <dialog class="app-dialog" id="decode-dialog" aria-labelledby="decode-dialog-title">
@@ -4637,6 +5643,13 @@
       </div>
 
       <div class="dialog-body">
+        <div class="overview-preset-bar">
+          <span class="overview-preset-label">⚡ Quick Lesson Length Preset</span>
+          <div class="overview-preset-actions">
+            <button type="button" class="btn overview-preset-btn" id="btn-preset-20">20-Min Core (Skip Bonus)</button>
+            <button type="button" class="btn btn-primary overview-preset-btn" id="btn-preset-50">50-Min Full (All Slides)</button>
+          </div>
+        </div>
         <p class="overview-warning" id="overview-warning" role="alert" hidden>At least one slide must stay active.</p>
         <div id="overview-content"></div>
       </div>
@@ -4683,13 +5696,13 @@
         {
           id: "cs-decoder",
           category: "Pragmatics",
-          duration: "~20 min",
+          duration: "20–50 min",
           level: "C1",
           title: "The CS Decoder — Corporate & Admin Speak",
           brandHtml: "The <em>CS</em> Decoder",
-          subtitle: "Corporate Speak · 11-Slide Lesson Deck",
-          hook: "Unmask euphemisms, passive voice, and jargon stacking inside a Dean's faculty meeting and campus LMS outage call.",
-          meta: "11 slides · 2 listening tracks",
+          subtitle: "Corporate Speak · Modular 20–50 Min Deck",
+          hook: "Unmask euphemisms, passive voice, and jargon stacking across 4 real-world listening tracks, live Email Detox, and roleplay labs.",
+          meta: "17 slides · 4 listening tracks",
           buzzerLabel: "CS ALERT — Flag Corporate Speak",
           alertEmptyMsg: "No new corporate speak right here — keep listening, or tap markers #1–#5!",
           tricks: [
@@ -4704,17 +5717,23 @@
             { id: "4", tabId: "tab-spinlab", tabText: "4. PR Spin Lab (POST)", label: "Stage 4 — PR Spin Lab (POST)" }
           ],
           slides: [
-            { id: "1A", stage: "1", title: "Cover & Roadmap", shortTitle: "Cover", pace: "Intro", cue: "Welcome class, preview 20-min flow" },
+            { id: "1A", stage: "1", title: "Cover & Roadmap", shortTitle: "Cover", pace: "Intro", cue: "Welcome class, pick 20-min or 50-min flow" },
             { id: "1B", stage: "1", title: "Quick Prediction Quotes", shortTitle: "Prediction", pace: "~1 min", cue: "Pairs guess before hint reveal" },
-            { id: "1C", stage: "1", title: "8-Card Flip Deck", shortTitle: "Flip Cards (8)", pace: "~2 min", cue: "Spotlight -tion / -ing euphemisms" },
+            { id: "1C", stage: "1", title: "8-Card Flip Deck", shortTitle: "Flip Cards (8)", pace: "~2 min", cue: "Spotlight soft verbs & vague nouns" },
+            { id: "1D", stage: "1", title: "Real or Fake Jargon?", shortTitle: "Real or Fake", pace: "~3 min", optional: true, cue: "Stand-up / sit-down rapid vote" },
+            { id: "1E", stage: "1", title: "Tone Thermometer", shortTitle: "Thermometer", pace: "~3 min", optional: true, cue: "Rank 4 statements: blunt → peak spin" },
             { id: "2A", stage: "2", title: "The 3 Rules (2 Examples Each)", shortTitle: "The 3 Rules", pace: "~2 min", cue: "Ask 'Who did it?' on Rule 2" },
             { id: "2B", stage: "2", title: "Quick Spot Check Drill", shortTitle: "Spot Check", pace: "~1 min", cue: "Show fingers 1/2/3 before reveal" },
             { id: "2C", stage: "2", title: "Euphemism vs. Jargon (Overlap!)", shortTitle: "Overlap & Combo", pace: "~1–2 min", cue: "Optional skip if short on time" },
-            { id: "3A", stage: "3", title: "Track 1: Dean's Faculty Meeting", shortTitle: "Track 1: Dean", pace: "~4 min", trackKey: "t1", cue: "1st gist, 2nd flag #1–#5 + Plain" },
-            { id: "3B", stage: "3", title: "Track 2: Campus LMS Outage Call", shortTitle: "Track 2: Campus LMS", pace: "~4 min", trackKey: "t2", cue: "1st gist, 2nd flag #1–#5 + Plain" },
-            { id: "4A", stage: "4", title: "Scenario Spinner + Timer", shortTitle: "Spinner + Lab", pace: "~3 min", cue: "Tap buzzwords live during 1-min roleplay" },
-            { id: "4B", stage: "4", title: "Role-Play Rewrite Challenge", shortTitle: "Rewrite", pace: "~2 min", cue: "Nominalize bad verbs & drop agents" },
-            { id: "4C", stage: "4", title: "Exit Ticket & Total Score", shortTitle: "Exit Ticket", pace: "~1 min", cue: "2 quick prompts + class score" }
+            { id: "3A", stage: "3", title: "Track 1: Dean's Faculty Meeting", shortTitle: "Track 1: Dean", pace: "~4 min", trackKey: "t1", cue: "Recorded MP3 + Plain English MP3" },
+            { id: "3B", stage: "3", title: "Track 2: Campus LMS Outage Call", shortTitle: "Track 2: LMS", pace: "~4 min", trackKey: "t2", cue: "1st gist, 2nd flag #1–#5 + Plain" },
+            { id: "3C", stage: "3", title: "Track 3: Startup All-Hands Layoff", shortTitle: "Track 3: Startup", pace: "~5 min", trackKey: "t3", optional: true, cue: "Heavy jargon + toxic positivity" },
+            { id: "3D", stage: "3", title: "Track 4: Airline Gate 6-Hr Delay", shortTitle: "Track 4: Airline", pace: "~5 min", trackKey: "t4", optional: true, cue: "Passive voice & blame-shifting" },
+            { id: "4A", stage: "4", title: "1-Min Roleplay Spinner", shortTitle: "Spinner + Lab", pace: "~3 min", cue: "Tap buzzwords live during 1-min roleplay" },
+            { id: "4B", stage: "4", title: "Role-Play Rewrite Challenge", shortTitle: "Rewrite (5)", pace: "~2 min", cue: "Any creative spin works — compare samples" },
+            { id: "4C", stage: "4", title: "Email Detox (Live Redliner)", shortTitle: "Email Detox", pace: "~4 min", optional: true, cue: "Tap red phrases to fill Honesty Meter" },
+            { id: "4D", stage: "4", title: "Spin-Off Showdown (Hot Seat)", shortTitle: "Showdown", pace: "~5 min", optional: true, cue: "Team A spins, Team B cross-examines" },
+            { id: "4E", stage: "4", title: "Exit Ticket & Total Score", shortTitle: "Exit Ticket", pace: "~1 min", cue: "2 quick prompts + dynamic class score" }
           ],
           thumbSvg: `
             <svg class="thumb-svg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -4743,13 +5762,13 @@
         {
           id: "spot-the-spin",
           category: "Media Literacy",
-          duration: "~18 min",
+          duration: "18–25 min",
           level: "C1",
           title: "Spot the Spin — Media Bias & Loaded Language",
           brandHtml: "Spot the <em>Spin</em>",
-          subtitle: "Media Literacy · 5-Slide Lesson Deck",
+          subtitle: "Media Literacy · Modular 6-Slide Deck",
           hook: "Strip sensational verbs, false balance, and emotional framing out of viral headlines and a nightly news broadcast.",
-          meta: "5 slides · 1 listening track",
+          meta: "6 slides · 1 listening track",
           buzzerLabel: "BIAS ALERT — Flag Loaded Language",
           alertEmptyMsg: "No new media bias right here — keep listening, or tap markers #1–#5!",
           tricks: [
@@ -4765,6 +5784,7 @@
           ],
           slides: [
             { id: "L2-1A", stage: "1", title: "Loaded Headline Flip Cards", shortTitle: "Flip Cards (6)", pace: "~3 min", cue: "Underline loaded verb before flip" },
+            { id: "L2-1B", stage: "1", title: "Clickbait Speed Vote", shortTitle: "Speed Vote", pace: "~3 min", optional: true, cue: "Rapid bias vote before Cheat Sheet" },
             { id: "L2-2A", stage: "2", title: "The 3 Media Bias Tricks", shortTitle: "3 Bias Tricks", pace: "~3 min", cue: "Weigh evidence vs. airtime" },
             { id: "L2-3A", stage: "3", title: "Nightly News: Bike-Lane Report", shortTitle: "News Track", pace: "~7 min", trackKey: "l2t1", cue: "1st gist, 2nd decode + Neutral" },
             { id: "L2-4A", stage: "4", title: "Headline Rewrite Lab", shortTitle: "Rewrite Lab", pace: "~4 min", cue: "Swap drama for numbers & dates" },
@@ -4796,13 +5816,13 @@
         {
           id: "unreliable-narrators",
           category: "Bias & Rhetoric",
-          duration: "~18 min",
+          duration: "18–25 min",
           level: "C1",
           title: "Unreliable Narrators — AI Deepfakes & Hedged Claims",
           brandHtml: "Unreliable <em>Narrators</em>",
-          subtitle: "Bias & Rhetoric · 5-Slide Lesson Deck",
+          subtitle: "Bias & Rhetoric · Modular 6-Slide Deck",
           hook: "Spot weasel words, empty authority appeals, and unfalsifiable rumors inside a viral AI exam-leak podcast.",
-          meta: "5 slides · 1 listening track",
+          meta: "6 slides · 1 listening track",
           buzzerLabel: "SPIN ALERT — Flag Hedged Claim",
           alertEmptyMsg: "No new shady claim right here — keep listening, or tap markers #1–#5!",
           tricks: [
@@ -4818,6 +5838,7 @@
           ],
           slides: [
             { id: "L3-1A", stage: "1", title: "Viral Claim Red Flags", shortTitle: "Predictions (3)", pace: "~3 min", cue: "Spot zero-risk hedge words" },
+            { id: "L3-1B", stage: "1", title: "Source Credibility Ladder", shortTitle: "Proof Ladder", pace: "~3 min", optional: true, cue: "Rank 4 sources: rumor → primary proof" },
             { id: "L3-2A", stage: "2", title: "The 3 Unreliable Claim Tricks", shortTitle: "3 Claim Tricks", pace: "~3 min", cue: "Teach the 'disproof test'" },
             { id: "L3-3A", stage: "3", title: "Viral Podcast: AI Exam Leak", shortTitle: "Podcast Track", pace: "~7 min", trackKey: "l3t1", cue: "1st gist, 2nd decode + Fact Check" },
             { id: "L3-4A", stage: "4", title: "Fact-Check Debate Spinner", shortTitle: "Debate Spinner", pace: "~4 min", cue: "Ask primary-source questions live" },
@@ -4901,9 +5922,9 @@
         },
         {
           id: 3,
-          sentence: "“Teachers must proactively operationalize omni-channel pedagogical bandwidth optimization by Friday.”",
+          sentence: "“Staff are expected to proactively leverage cross-team workflow synergies before Friday.”",
           tricks: ["jargon"],
-          explanation: "Jargon Stacking: four abstract buzzwords piled up in a row fog up a simple demand."
+          explanation: "Jargon Stacking: four abstract buzzwords piled up in one breath to dress up a blunt deadline."
         }
       ];
 
@@ -5074,13 +6095,13 @@
               id: 2, chunkIndex: 3, start: 26,
               phrase: "certain quality-assurance checkpoints were bypassed",
               plain: "IT skipped testing the new portal before the semester started.",
-              tricks: ["passive"], trickLabel: "Passive Voice",
+              tricks: ["passive", "euphemism"], trickLabel: "Passive + Euphemism",
               options: [
                 { text: "IT skipped testing the new portal before the semester started.", correct: true },
                 { text: "Outside auditors rejected the platform's final security checklist before launch.", correct: false },
                 { text: "Pilot-group instructors submitted incomplete feedback surveys last semester.", correct: false }
               ],
-              explanation: "Passive Voice: ‘were bypassed’ hides who approved launching an untested portal."
+              explanation: "‘were bypassed’ erases who cut corners (Passive Voice) while ‘checkpoints were bypassed’ gently softens ‘we skipped testing’ (Euphemism)."
             },
             {
               id: 3, chunkIndex: 5, start: 44,
@@ -5110,13 +6131,221 @@
               id: 5, chunkIndex: 7, start: 64,
               phrase: "it was felt that grade and fee appeals should be reviewed",
               plain: "Administration is delaying grade and fee appeals as long as possible.",
-              tricks: ["passive"], trickLabel: "Passive Voice",
+              tricks: ["passive", "euphemism"], trickLabel: "Passive + Euphemism",
               options: [
                 { text: "An independent student panel now fast-tracks every appeal within 48 hours.", correct: false },
                 { text: "Most instructors agreed automated refunds would create unfair grading curves.", correct: false },
                 { text: "Administration is delaying grade and fee appeals as long as possible.", correct: true }
               ],
-              explanation: "Passive Voice: ‘it was felt that’ hides the administrators slowing down appeals."
+              explanation: "‘it was felt that’ erases the decision-makers (Passive Voice) while ‘reviewed on a case-by-case basis’ softens a deliberate stall (Euphemism)."
+            }
+          ]
+        },
+        {
+          key: "t3",
+          slideId: "3C",
+          mountId: "track-mount-5",
+          audioElId: "custom-audio-5",
+          badgeText: "Track 3 · Startup Layoff",
+          badgeClass: "",
+          title: "Tech Startup “All-Hands” Layoff Call",
+          speakerLabel: "The CEO just said",
+          plainNotePrefix: "Plain English",
+          teacherNote: "Listen for toxic positivity — notice how the CEO celebrates “a thrilling new chapter” right before announcing layoffs. Compare with Track 1's calmer academic tone!",
+          pace: "~5 min",
+          paceSub: "1st listen ~1.3 · decode ~3.7",
+          gistQuestions: [
+            "Why is the CEO trying to sound upbeat during terrible news?",
+            "Who actually gets to keep their job — and what's expected of them now?"
+          ],
+          totalDuration: 76,
+          plainDuration: 46,
+          chunks: [
+            { start: 0, end: 9, targetId: null, text: "Hey team, jump in! First, huge shout-out to everyone who shipped our Q3 launch — this community is honestly like family." },
+            { start: 9, end: 19, targetId: 1, before: "As we enter an exciting new chapter of discipline, ", phrase: "fifteen percent of roles are graduating into alumni status", after: " effective at noon today." },
+            { start: 19, end: 26, targetId: null, text: "We know this stings, and we're sharing a PDF of mindfulness breathing tips in Slack right after this call." },
+            { start: 26, end: 36, targetId: 2, before: "Looking back, ", phrase: "over-optimistic hiring targets were set", after: " during last year's growth sprint." },
+            { start: 36, end: 44, targetId: null, text: "Meanwhile, our leadership team remains laser-focused on long-term investor confidence." },
+            { start: 44, end: 54, targetId: 3, before: "For everyone staying, we're unlocking a ", phrase: "high-velocity, founder-mode ownership culture", after: " across all remaining squads." },
+            { start: 54, end: 64, targetId: 4, before: "To keep our runway healthy, ", phrase: "discretionary wellness perks are taking a brief sabbatical", after: " until revenue rebounds." },
+            { start: 64, end: 72, targetId: 5, before: "And remember: ", phrase: "compensation bands are being harmonized to market benchmarks", after: " before next quarter's reviews." },
+            { start: 72, end: 76, targetId: null, text: "Let's stay hungry, stay grateful, and crush Q4 together!" }
+          ],
+          plainChunks: [
+            { start: 0, end: 5, targetId: null, text: "Hey everyone. Thanks for working nonstop — we love calling you family until budget season." },
+            { start: 5, end: 12, targetId: 1, before: "To cut costs fast, ", phrase: "we are laying off fifteen percent of the company at noon today", after: "." },
+            { start: 12, end: 16, targetId: null, text: "We know that's brutal, so here's a free meditation PDF instead of a real warning." },
+            { start: 16, end: 22, targetId: 2, before: "Basically, ", phrase: "executives hired too many people without a real plan", after: " last year." },
+            { start: 22, end: 26, targetId: null, text: "Don't worry, the executives are all keeping their jobs to please investors." },
+            { start: 26, end: 32, targetId: 3, before: "Everyone left behind ", phrase: "has to work much longer hours with zero extra support", after: "." },
+            { start: 32, end: 38, targetId: 4, before: "To save cash, ", phrase: "we're cutting gym stipends, snacks, and learning budgets", after: " indefinitely." },
+            { start: 38, end: 43, targetId: 5, before: "Also, ", phrase: "raises are frozen and new pay scales are lower", after: " next quarter." },
+            { start: 43, end: 46, targetId: null, text: "Now please get back to work and look excited!" }
+          ],
+          targets: [
+            {
+              id: 1, chunkIndex: 1, start: 9,
+              phrase: "fifteen percent of roles are graduating into alumni status",
+              plain: "They are laying off 15% of the staff at noon today.",
+              tricks: ["euphemism"], trickLabel: "Euphemism",
+              options: [
+                { text: "Fifteen percent of junior interns are finishing a paid fellowship on schedule.", correct: false },
+                { text: "They are laying off 15% of the staff at noon today.", correct: true },
+                { text: "A voluntary mentorship program is pairing senior staff with former employees.", correct: false }
+              ],
+              explanation: "Pure Euphemism: dressing up sudden layoffs as ‘graduating into alumni status’ makes losing a job sound like a college ceremony."
+            },
+            {
+              id: 2, chunkIndex: 3, start: 26,
+              phrase: "over-optimistic hiring targets were set",
+              plain: "Executives over-hired last year and won't take personal blame.",
+              tricks: ["passive", "euphemism"], trickLabel: "Passive + Euphemism",
+              options: [
+                { text: "Recruiters ignored approved headcount limits during the spring hiring freeze.", correct: false },
+                { text: "Executives over-hired last year and won't take personal blame.", correct: true },
+                { text: "Job applicants turned down offers faster than HR projected.", correct: false }
+              ],
+              explanation: "‘were set’ erases who made the bad forecast (Passive Voice) while ‘over-optimistic’ softens ‘reckless over-hiring’ (Euphemism)."
+            },
+            {
+              id: 3, chunkIndex: 5, start: 44,
+              phrase: "high-velocity, founder-mode ownership culture",
+              plain: "Survivors must absorb extra workloads and work longer hours.",
+              tricks: ["jargon", "euphemism"], trickLabel: "Jargon + Euphemism",
+              options: [
+                { text: "Survivors must absorb extra workloads and work longer hours.", correct: true },
+                { text: "Every remaining employee is receiving equal equity shares in the company.", correct: false },
+                { text: "Engineers can now choose their own sprint deadlines without manager sign-off.", correct: false }
+              ],
+              explanation: "Startup Jargon Stacking (‘high-velocity / founder-mode / ownership’) doubles as a Euphemism for burnout and unpaid overtime."
+            },
+            {
+              id: 4, chunkIndex: 6, start: 54,
+              phrase: "discretionary wellness perks are taking a brief sabbatical",
+              plain: "They're canceling staff benefits like gym stipends and free snacks.",
+              tricks: ["euphemism"], trickLabel: "Euphemism",
+              options: [
+                { text: "Employees can now trade unused gym credits for extra paid vacation days.", correct: false },
+                { text: "The benefits vendor is upgrading its mobile portal over the weekend.", correct: false },
+                { text: "They're canceling staff benefits like gym stipends and free snacks.", correct: true }
+              ],
+              explanation: "Euphemism: perks don't go on a relaxing ‘sabbatical’ — the company cut them to save money."
+            },
+            {
+              id: 5, chunkIndex: 7, start: 64,
+              phrase: "compensation bands are being harmonized to market benchmarks",
+              plain: "Raises are frozen and pay ranges are being lowered.",
+              tricks: ["passive", "euphemism", "jargon"], trickLabel: "All 3 Tricks",
+              options: [
+                { text: "Underpaid departments are getting automatic adjustments up to industry highs.", correct: false },
+                { text: "Payroll is switching from monthly to biweekly direct deposits.", correct: false },
+                { text: "Raises are frozen and pay ranges are being lowered.", correct: true }
+              ],
+              explanation: "‘are being harmonized’ hides who cut pay (Passive Voice), ‘harmonized’ softens pay cuts (Euphemism), and ‘compensation bands / market benchmarks’ piles on HR fog (Jargon Stacking) — all 3 apply!"
+            }
+          ]
+        },
+        {
+          key: "t4",
+          slideId: "3D",
+          mountId: "track-mount-6",
+          audioElId: "custom-audio-6",
+          badgeText: "Track 4 · Airline Delay",
+          badgeClass: "track-2",
+          title: "Airline Gate Announcement (6-Hour Delay)",
+          speakerLabel: "The gate agent just said",
+          plainNotePrefix: "Plain English",
+          teacherNote: "Students LOVE this one because everyone has lived it. Notice how airline announcements lean heavily on Passive Voice to make delays sound like natural weather events!",
+          pace: "~5 min",
+          paceSub: "1st listen ~1.2 · decode ~3.8",
+          gistQuestions: [
+            "Did the airline actually admit a single mistake it caused?",
+            "What practical help (food, hotel, rebooking) are passengers really getting?"
+          ],
+          totalDuration: 74,
+          plainDuration: 44,
+          chunks: [
+            { start: 0, end: 9, targetId: null, text: "Good afternoon, passengers at Gate 42. Thank you for your patience as we prepare Flight 718 for departure." },
+            { start: 9, end: 19, targetId: 1, before: "Due to an ", phrase: "unexpected crew-scheduling synchronization gap", after: ", boarding is now estimated for 9:30 PM." },
+            { start: 19, end: 26, targetId: null, text: "Your comfort and safety are always our highest priority every time you fly with us." },
+            { start: 26, end: 36, targetId: 2, before: "Earlier today, ", phrase: "a routine equipment swap was initiated", after: " after our original aircraft remained in maintenance." },
+            { start: 36, end: 44, targetId: null, text: "As a result, our new plane has slightly fewer seats than originally planned." },
+            { start: 44, end: 54, targetId: 3, before: "We are now inviting six travelers to ", phrase: "enjoy a flexible itinerary re-accommodation opportunity", after: " on tomorrow morning's flight." },
+            { start: 54, end: 64, targetId: 4, before: "Please note that ", phrase: "refreshment vouchers have been deemed non-applicable", after: " because the delay falls under operational review." },
+            { start: 64, end: 70, targetId: 5, before: "For updates, please ", phrase: "leverage our self-service digital resolution ecosystem", after: " instead of lining up at the desk." },
+            { start: 70, end: 74, targetId: null, text: "Thank you for choosing SkyLine, where your journey always comes first." }
+          ],
+          plainChunks: [
+            { start: 0, end: 5, targetId: null, text: "Hi everyone at Gate 42. Sorry you've been sitting on the carpet for three hours." },
+            { start: 5, end: 11, targetId: 1, before: "Basically, ", phrase: "we forgot to schedule a pilot for this flight", after: ", so we're delayed until 9:30 PM." },
+            { start: 11, end: 15, targetId: null, text: "We're legally required to say safety is our priority right now." },
+            { start: 15, end: 22, targetId: 2, before: "Earlier today, ", phrase: "our original plane broke down and we swapped in a smaller one", after: "." },
+            { start: 22, end: 26, targetId: null, text: "That means we sold more tickets than seats." },
+            { start: 26, end: 32, targetId: 3, before: "We need six people to ", phrase: "get bumped off this flight until tomorrow morning", after: "." },
+            { start: 32, end: 37, targetId: 4, before: "Also, ", phrase: "we're refusing to give out meal vouchers", after: " by blaming a loophole." },
+            { start: 37, end: 42, targetId: 5, before: "Please ", phrase: "stop asking the desk staff and fight our buggy app instead", after: "." },
+            { start: 42, end: 44, targetId: null, text: "Good luck getting home tonight!" }
+          ],
+          targets: [
+            {
+              id: 1, chunkIndex: 1, start: 9,
+              phrase: "unexpected crew-scheduling synchronization gap",
+              plain: "The airline failed to assign an available crew for the flight.",
+              tricks: ["euphemism", "jargon"], trickLabel: "Euphemism + Jargon",
+              options: [
+                { text: "The airline failed to assign an available crew for the flight.", correct: true },
+                { text: "Severe thunderstorms temporarily closed the departure runway.", correct: false },
+                { text: "Air traffic controllers changed the flight's altitude clearance mid-boarding.", correct: false }
+              ],
+              explanation: "‘synchronization gap’ softens ‘we have no crew’ (Euphemism) with puffy ops buzzwords (Jargon Stacking)."
+            },
+            {
+              id: 2, chunkIndex: 3, start: 26,
+              phrase: "a routine equipment swap was initiated",
+              plain: "The original plane broke down, so they switched to a smaller aircraft.",
+              tricks: ["passive", "euphemism"], trickLabel: "Passive + Euphemism",
+              options: [
+                { text: "Mechanics finished upgrading the cabin Wi-Fi ahead of schedule.", correct: false },
+                { text: "The original plane broke down, so they switched to a smaller aircraft.", correct: true },
+                { text: "Baggage handlers loaded cargo onto the wrong neighboring jet.", correct: false }
+              ],
+              explanation: "‘was initiated’ drops who made the call (Passive Voice), and calling a breakdown a ‘routine swap’ minimizes the problem (Euphemism)."
+            },
+            {
+              id: 3, chunkIndex: 5, start: 44,
+              phrase: "enjoy a flexible itinerary re-accommodation opportunity",
+              plain: "Six passengers are being bumped off the overbooked flight until tomorrow.",
+              tricks: ["euphemism", "jargon"], trickLabel: "Euphemism + Jargon",
+              options: [
+                { text: "Six lucky flyers won complimentary upgrades to first-class sleeper seats.", correct: false },
+                { text: "Six passengers are being bumped off the overbooked flight until tomorrow.", correct: true },
+                { text: "Travelers can switch their return leg next week with no change fee.", correct: false }
+              ],
+              explanation: "Calling getting bumped overnight an ‘opportunity’ to ‘enjoy’ blends classic Euphemism with airline Jargon Stacking."
+            },
+            {
+              id: 4, chunkIndex: 6, start: 54,
+              phrase: "refreshment vouchers have been deemed non-applicable",
+              plain: "The airline is refusing to hand out food vouchers for the delay.",
+              tricks: ["passive", "euphemism"], trickLabel: "Passive + Euphemism",
+              options: [
+                { text: "The airline is refusing to hand out food vouchers for the delay.", correct: true },
+                { text: "Airport cafés closed early so passengers will get cash refunds on board.", correct: false },
+                { text: "Passengers already received digital meal credits in their booking email.", correct: false }
+              ],
+              explanation: "‘have been deemed’ sounds like a mysterious court ruling instead of an airline choice (Passive Voice), while ‘non-applicable’ softens ‘no’ (Euphemism)."
+            },
+            {
+              id: 5, chunkIndex: 7, start: 64,
+              phrase: "leverage our self-service digital resolution ecosystem",
+              plain: "Leave the desk alone and try to fix it yourself in the app.",
+              tricks: ["jargon"], trickLabel: "Jargon Stacking",
+              options: [
+                { text: "Live travel specialists are opening three extra help counters nearby.", correct: false },
+                { text: "Passengers must check in their carry-on bags at the automated kiosk.", correct: false },
+                { text: "Leave the desk alone and try to fix it yourself in the app.", correct: true }
+              ],
+              explanation: "Pure Jargon Stacking: five grand tech nouns packed together just to mean ‘use our app and leave the counter’."
             }
           ]
         },
@@ -5210,13 +6439,13 @@
               id: 4, chunkIndex: 6, start: 54,
               phrase: "quietly gutted downtown parking forever",
               plain: "They voted to remove twelve parking spots during a public meeting.",
-              tricks: ["loaded"], trickLabel: "Loaded Words",
+              tricks: ["loaded", "framing"], trickLabel: "Loaded Words + Framing",
               options: [
                 { text: "They voted to remove twelve parking spots during a public meeting.", correct: true },
                 { text: "They secretly cleared an unannounced closed-door vote after midnight.", correct: false },
                 { text: "They converted the entire downtown parking garage into a bike depot.", correct: false }
               ],
-              explanation: "Loaded Words: ‘quietly gutted’ suggests secrecy and total destruction even for a normal vote."
+              explanation: "‘quietly gutted’ combines sneaky Loaded Words with alarmist Emotional Framing (‘forever’) for a routine public vote."
             },
             {
               id: 5, chunkIndex: 7, start: 64,
@@ -5448,6 +6677,197 @@
         }
       ];
 
+      /* =================================================================
+         NEW MODULAR ACTIVITY DATASETS (1D, 1E, 4C, 4D, L2-1B, L3-1B)
+         ================================================================= */
+      const REAL_OR_FAKE_ITEMS = [
+        {
+          id: 1,
+          phrase: "“Let's not try to boil the ocean this quarter.”",
+          isReal: true,
+          note: "100% REAL! Office shorthand for “don't take on an impossibly huge task.”"
+        },
+        {
+          id: 2,
+          phrase: "“We need to hamster-wheel our synergy before Friday.”",
+          isReal: false,
+          note: "MADE UP! Sounds painfully plausible, though — give corporate LinkedIn six months."
+        },
+        {
+          id: 3,
+          phrase: "“We should eat our own dog food before the launch.”",
+          isReal: true,
+          note: "100% REAL! Classic tech phrase meaning “test your own product yourself first.”"
+        },
+        {
+          id: 4,
+          phrase: "“Let's put a pin in that and throw it in the parking lot.”",
+          isReal: true,
+          note: "100% REAL! Translation: “Stop talking about this — we're never bringing it up again.”"
+        },
+        {
+          id: 5,
+          phrase: "“Please cloud-marinate the KPIs over the weekend.”",
+          isReal: false,
+          note: "MADE UP! Though “marinate” does show up occasionally, “cloud-marinate” is pure fiction."
+        },
+        {
+          id: 6,
+          phrase: "“Can you double-click on that and socialize it with leadership?”",
+          isReal: true,
+          note: "100% REAL! Means “explain it in more detail and get managers to agree before the meeting.”"
+        }
+      ];
+
+      const THERMO_SETS = [
+        {
+          title: "Topic 1: Ending Work-From-Home",
+          items: [
+            { id: "a", rank: 4, text: "“We're unlocking high-energy, spontaneous in-person collaboration rituals five days a week!”" },
+            { id: "b", rank: 1, text: "“Remote work is over. Be at your desk Monday at 9 AM.”" },
+            { id: "c", rank: 3, text: "“The decision has been taken to realign our hybrid footprint toward on-site presence.”" },
+            { id: "d", rank: 2, text: "“Starting next month, all staff will need to return to the office full time.”" }
+          ]
+        },
+        {
+          title: "Topic 2: Cutting the Conference Travel Budget",
+          items: [
+            { id: "a", rank: 2, text: "“Because of budget cuts, we can't pay for staff conference trips this year.”" },
+            { id: "b", rank: 4, text: "“We're pioneering a zero-carbon, screen-first global thought-leadership footprint!”" },
+            { id: "c", rank: 1, text: "“We're broke, so nobody is getting flights or hotels paid for.”" },
+            { id: "d", rank: 3, text: "“Discretionary travel allocations are being paused to protect core priorities.”" }
+          ]
+        }
+      ];
+
+      const DETOX_EMAILS = [
+        {
+          title: "Email 1: Mandatory Return-to-Office Memo",
+          from: "VP of People & Culture",
+          to: "All Staff",
+          subject: "Exciting Evolution of Our Workspace Experience ✨",
+          paragraphs: [
+            [
+              { t: "Hi team! Thank you for your tireless energy this quarter. After reviewing our goals, " },
+              { id: "e1_1", corp: "the decision has been taken", plain: "management decided without asking you" },
+              { t: " to " },
+              { id: "e1_2", corp: "transition away from our remote-first arrangement", plain: "end work-from-home" },
+              { t: " starting Monday." }
+            ],
+            [
+              { t: "We truly believe this move will " },
+              { id: "e1_3", corp: "ignite spontaneous hallway synergies", plain: "let bosses watch you at your desk" },
+              { t: ". While " },
+              { id: "e1_4", corp: "commute friction may temporarily increase", plain: "you'll lose two hours a day in traffic" },
+              { t: ", we know everyone values face time." }
+            ],
+            [
+              { t: "Finally, to support a " },
+              { id: "e1_5", corp: "leaner workplace hospitality budget", plain: "cheaper office" },
+              { t: ", free lunches will be " },
+              { id: "e1_6", corp: "sunsetted effective immediately", plain: "canceled today" },
+              { t: ". See you bright and early!" }
+            ]
+          ]
+        },
+        {
+          title: "Email 2: Software Price Hike Notice",
+          from: "Customer Success Team",
+          to: "Valued Subscribers",
+          subject: "Refreshing Our Value-Tier Architecture",
+          paragraphs: [
+            [
+              { t: "Hello! Over the past year, we've worked hard to grow our platform. Next month, we are " },
+              { id: "e2_1", corp: "updating our investment structure", plain: "raising the price by 40%" },
+              { t: " so we can keep innovating." }
+            ],
+            [
+              { t: "To keep things simple, export tools are " },
+              { id: "e2_2", corp: "graduating into our Pro Experience", plain: "moving behind a paywall" },
+              { t: ", and " },
+              { id: "e2_3", corp: "legacy discount plans are being retired", plain: "we're canceling your student discount" },
+              { t: "." }
+            ],
+            [
+              { t: "We also experienced " },
+              { id: "e2_4", corp: "intermittent uptime recalibrations", plain: "three crashes last week" },
+              { t: ", where " },
+              { id: "e2_5", corp: "user drafts were inadvertently unindexed", plain: "we deleted your saved drafts" },
+              { t: ". For help, " },
+              { id: "e2_6", corp: "connect with our AI Resolution Partner", plain: "good luck talking to a chatbot" },
+              { t: "!" }
+            ]
+          ]
+        }
+      ];
+
+      const SHOWDOWN_PROMPTS = [
+        {
+          topic: "The university is replacing 15-minute breaks between classes with 3-minute “micro-transitions.”",
+          roleA: "Defend the policy as an energizing, modern schedule upgrade (use at least 2 euphemisms).",
+          roleB: "Interrupt with polite C1 questions to expose the real reason — cramming more classes into fewer rooms."
+        },
+        {
+          topic: "A streaming service just raised prices AND added unskippable 90-second ads to paid accounts.",
+          roleA: "Pitch this as a “curated brand-discovery experience” that supports better storytelling.",
+          roleB: "Translate every buzzword back into blunt English and ask who actually approves of paying more for ads."
+        },
+        {
+          topic: "An airline shrunk legroom by 3 inches and now charges $15 to recline your seat.",
+          roleA: "Frame it as “personalized ergonomic posture tiers” that keep base tickets affordable.",
+          roleB: "Call out the passive voice and euphemisms — ask why basic comfort became a paid add-on."
+        },
+        {
+          topic: "A company is canceling paid sick days and telling staff to “rest asynchronously from their laptops.”",
+          roleA: "Spin it as “radical workplace flexibility” and “trusting adults to manage their wellness.”",
+          roleB: "Pin them down: if you have to answer emails with a fever, is that actually a day off?"
+        },
+        {
+          topic: "A campus cafeteria swapped hot meals for vending machines while raising meal-plan prices 12%.",
+          roleA: "Sell it as a “24/7 grab-and-go culinary ecosystem” designed for busy student schedules.",
+          roleB: "Ask directly where the extra 12% is going if there are no cooks and no hot food."
+        },
+        {
+          topic: "A tech app leaked 2 million passwords and waited four months to tell users.",
+          roleA: "Explain that “an unauthorized credential review occurred” while “thorough alignment was finalized.”",
+          roleB: "Refuse passive voice: demand to know WHO knew, WHEN they knew, and WHY users weren't told."
+        }
+      ];
+
+      const L2_BIAS_VOTES = [
+        {
+          id: 1,
+          headline: "“Mayor BLASTED After Quietly Slashing Library Hours”",
+          tricks: ["loaded", "framing"],
+          note: "Loaded Words (‘BLASTED’, ‘Quietly Slashing’) + Emotional Framing make a minor schedule change sound like a sneaky attack."
+        },
+        {
+          id: 2,
+          headline: "“Climate Scientists vs. Local Blog Commenter: Both Sides Sound Off”",
+          tricks: ["balance"],
+          note: "Classic False Balance — putting one anonymous commenter on the same stage as peer-reviewed researchers."
+        },
+        {
+          id: 3,
+          headline: "“Parents TERRIFIED as New Homework Rule Grips Local Schools”",
+          tricks: ["framing", "loaded"],
+          note: "Emotional Framing (‘TERRIFIED’, ‘Grips’) leads with fear before giving a single fact about the rule."
+        },
+        {
+          id: 4,
+          headline: "“Experts Divided: 98% Support Vaccines, But One Podcast Host Says Wait”",
+          tricks: ["balance"],
+          note: "False Balance — calling a 98-to-1 split “divided” misleads listeners into assuming a 50/50 debate."
+        }
+      ];
+
+      const L3_LADDER_ITEMS = [
+        { id: "s1", rank: 4, text: "The university's signed IT audit log published with verifiable timestamps and named investigators." },
+        { id: "s2", rank: 1, text: "An anonymous social media post claiming “people are saying” final exams leaked last night." },
+        { id: "s3", rank: 3, text: "A campus newspaper article quoting two named professors who checked the exam portal." },
+        { id: "s4", rank: 2, text: "A viral 20-second voice clip from an unverified podcast host who hasn't seen the files." }
+      ];
+
       const CONFETTI_COLORS = ["#E05A47", "#1E8E7A", "#E89F24", "#4F46E5", "#F4B6A8", "#8FD3C1", "#FBD99A"];
 
       /* =================================================================
@@ -5475,39 +6895,317 @@
         el.classList.add(cls);
       }
 
-      function burst(layer, x, y, count = 26, power = 1) {
-        if (reducedMotion.matches || typeof Element.prototype.animate !== "function") return;
-        for (let i = 0; i < count; i++) {
-          const p = document.createElement("span");
-          p.className = "confetti";
-          if (i % 6 === 0) {
-            p.textContent = "✦";
-            p.style.color = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
-          } else {
-            const size = 8 + Math.random() * 10;
-            p.style.width = `${size}px`;
-            p.style.height = `${Math.random() < 0.5 ? size : size * 0.45}px`;
-            p.style.backgroundColor = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
-            if (Math.random() < 0.3) p.style.borderRadius = "50%";
-          }
-          p.style.left = `${x}px`;
-          p.style.top = `${y}px`;
-          layer.appendChild(p);
+      /* =================================================================
+         PROCEDURAL WEB AUDIO SFX ENGINE + CANVAS CONFETTI
+         ================================================================= */
+      let sfxEnabled = true;
+      try {
+        const savedSfx = localStorage.getItem("cs-sfx");
+        if (savedSfx === "off") sfxEnabled = false;
+      } catch (_e) { /* storage blocked */ }
 
+      let sharedAudioCtx = null;
+      function getSfxCtx() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+          if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
+          return sharedAudioCtx;
+        } catch (_e) { return null; }
+      }
+
+      const SFX = {
+        click() {
+          if (!sfxEnabled) return;
+          const ctx = getSfxCtx();
+          if (!ctx) return;
+          try {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(520, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(240, ctx.currentTime + 0.032);
+            g.gain.setValueAtTime(0.06, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.038);
+            osc.connect(g).connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.045);
+          } catch (_e) { /* ignore */ }
+        },
+        flip() {
+          if (!sfxEnabled) return;
+          const ctx = getSfxCtx();
+          if (!ctx) return;
+          try {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(220, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(490, ctx.currentTime + 0.085);
+            g.gain.setValueAtTime(0.001, ctx.currentTime);
+            g.gain.linearRampToValueAtTime(0.075, ctx.currentTime + 0.025);
+            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.11);
+            osc.connect(g).connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.12);
+          } catch (_e) { /* ignore */ }
+        },
+        correct() {
+          if (!sfxEnabled) return;
+          const ctx = getSfxCtx();
+          if (!ctx) return;
+          try {
+            [523.25, 659.25, 783.99].forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              const t0 = ctx.currentTime + i * 0.065;
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, t0);
+              g.gain.setValueAtTime(0.0001, t0);
+              g.gain.exponentialRampToValueAtTime(0.14, t0 + 0.018);
+              g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(t0);
+              osc.stop(t0 + 0.36);
+            });
+          } catch (_e) { /* ignore */ }
+        },
+        wrong() {
+          if (!sfxEnabled) return;
+          const ctx = getSfxCtx();
+          if (!ctx) return;
+          try {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(185, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(108, ctx.currentTime + 0.14);
+            g.gain.setValueAtTime(0.13, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.17);
+            osc.connect(g).connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.18);
+          } catch (_e) { /* ignore */ }
+        },
+        buzz() {
+          if (!sfxEnabled) return;
+          const ctx = getSfxCtx();
+          if (!ctx) return;
+          try {
+            [587.33, 880].forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              const t0 = ctx.currentTime + i * 0.04;
+              osc.type = i === 0 ? "triangle" : "sine";
+              osc.frequency.setValueAtTime(freq, t0);
+              g.gain.setValueAtTime(0.001, t0);
+              g.gain.exponentialRampToValueAtTime(0.16, t0 + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(t0);
+              osc.stop(t0 + 0.26);
+            });
+          } catch (_e) { /* ignore */ }
+        },
+        tick(urgent = false) {
+          if (!sfxEnabled) return;
+          const ctx = getSfxCtx();
+          if (!ctx) return;
+          try {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(urgent ? 940 : 660, ctx.currentTime);
+            g.gain.setValueAtTime(urgent ? 0.11 : 0.055, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.045);
+            osc.connect(g).connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.05);
+          } catch (_e) { /* ignore */ }
+        },
+        fanfare() {
+          if (!sfxEnabled) return;
+          const ctx = getSfxCtx();
+          if (!ctx) return;
+          try {
+            [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              const t0 = ctx.currentTime + i * 0.08;
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, t0);
+              g.gain.setValueAtTime(0.0001, t0);
+              g.gain.exponentialRampToValueAtTime(0.15, t0 + 0.025);
+              g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.52);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(t0);
+              osc.stop(t0 + 0.55);
+            });
+          } catch (_e) { /* ignore */ }
+        }
+      };
+
+      const btnSfxToggle = $("btn-sfx-toggle");
+      const sfxToggleLabel = $("sfx-toggle-label");
+      function syncAllSfxButtons() {
+        btnSfxToggle.setAttribute("aria-pressed", String(sfxEnabled));
+        sfxToggleLabel.textContent = sfxEnabled ? "🔊 SFX: On" : "🔇 SFX: Off";
+        [$("btn-sound-toggle"), $("btn-l3-sound-toggle")].forEach((b) => {
+          if (!b) return;
+          b.setAttribute("aria-pressed", String(sfxEnabled));
+          b.textContent = sfxEnabled ? "🔔 Sound: On" : "🔕 Sound: Off";
+        });
+      }
+      function setSfxEnabled(on) {
+        sfxEnabled = Boolean(on);
+        try { localStorage.setItem("cs-sfx", sfxEnabled ? "on" : "off"); } catch (_e) { /* ignore */ }
+        syncAllSfxButtons();
+        if (sfxEnabled) SFX.click();
+      }
+      btnSfxToggle.addEventListener("click", () => setSfxEnabled(!sfxEnabled));
+      syncAllSfxButtons();
+
+      // Lightweight 60fps canvas confetti engine (page-level); keeps DOM layer inside <dialog> top-layer
+      const confettiCanvas = $("confetti-canvas");
+      const confettiCtx = confettiCanvas && confettiCanvas.getContext ? confettiCanvas.getContext("2d") : null;
+      const confettiParticles = [];
+      let confettiRaf = null;
+
+      function sizeConfettiCanvas() {
+        if (!confettiCanvas || !confettiCtx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        confettiCanvas.width = Math.floor(window.innerWidth * dpr);
+        confettiCanvas.height = Math.floor(window.innerHeight * dpr);
+        confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      sizeConfettiCanvas();
+      window.addEventListener("resize", sizeConfettiCanvas);
+
+      function stepConfetti() {
+        if (!confettiCtx) return;
+        confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = confettiParticles.length - 1; i >= 0; i--) {
+          const p = confettiParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.vx *= 0.985;
+          p.rot += p.vrot;
+          p.life -= 1;
+          if (p.life <= 0 || p.y > window.innerHeight + 40) {
+            confettiParticles.splice(i, 1);
+            continue;
+          }
+          const alpha = Math.min(1, p.life / 24);
+          confettiCtx.save();
+          confettiCtx.globalAlpha = alpha;
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate(p.rot);
+          confettiCtx.fillStyle = p.color;
+          if (p.shape === "circle") {
+            confettiCtx.beginPath();
+            confettiCtx.arc(0, 0, p.w * 0.45, 0, Math.PI * 2);
+            confettiCtx.fill();
+          } else {
+            confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          confettiCtx.restore();
+        }
+        if (confettiParticles.length > 0) {
+          confettiRaf = requestAnimationFrame(stepConfetti);
+        } else {
+          confettiRaf = null;
+          confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+
+      function burst(layer, x, y, count = 26, power = 1) {
+        if (reducedMotion.matches) return;
+        // Inside top-layer <dialog>, render inside dialog's own layer so particles float above the dialog
+        if (layer && layer.id === "dialog-confetti") {
+          if (typeof Element.prototype.animate !== "function") return;
+          for (let i = 0; i < count; i++) {
+            const p = document.createElement("span");
+            p.className = "confetti";
+            if (i % 6 === 0) {
+              p.textContent = "✦";
+              p.style.color = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+            } else {
+              const size = 8 + Math.random() * 10;
+              p.style.width = `${size}px`;
+              p.style.height = `${Math.random() < 0.5 ? size : size * 0.45}px`;
+              p.style.backgroundColor = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+              if (Math.random() < 0.3) p.style.borderRadius = "50%";
+            }
+            p.style.left = `${x}px`;
+            p.style.top = `${y}px`;
+            layer.appendChild(p);
+            const angle = Math.random() * Math.PI * 2;
+            const dist = (85 + Math.random() * 185) * power;
+            const dx = Math.cos(angle) * dist;
+            const dy = Math.sin(angle) * dist * 0.75 - 85 * power;
+            const rot = (Math.random() - 0.5) * 760;
+            const anim = p.animate(
+              [
+                { transform: "translate(-50%, -50%) scale(0.3) rotate(0deg)", opacity: 1 },
+                { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(${rot / 2}deg)`, opacity: 1, offset: 0.5 },
+                { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + 170}px)) scale(0.8) rotate(${rot}deg)`, opacity: 0 }
+              ],
+              { duration: 950 + Math.random() * 650, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" }
+            );
+            anim.onfinish = () => p.remove();
+          }
+          return;
+        }
+        if (!confettiCtx) return;
+        for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
-          const dist = (85 + Math.random() * 185) * power;
-          const dx = Math.cos(angle) * dist;
-          const dy = Math.sin(angle) * dist * 0.75 - 85 * power;
-          const rot = (Math.random() - 0.5) * 760;
-          const anim = p.animate(
-            [
-              { transform: "translate(-50%, -50%) scale(0.3) rotate(0deg)", opacity: 1 },
-              { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(${rot / 2}deg)`, opacity: 1, offset: 0.5 },
-              { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + 170}px)) scale(0.8) rotate(${rot}deg)`, opacity: 0 }
-            ],
-            { duration: 950 + Math.random() * 650, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" }
-          );
-          anim.onfinish = () => p.remove();
+          const speed = (4.2 + Math.random() * 7.5) * power;
+          const w = 7 + Math.random() * 8;
+          confettiParticles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 4.5 * power,
+            w,
+            h: Math.random() < 0.5 ? w : w * 0.48,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.28,
+            color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+            shape: Math.random() < 0.28 ? "circle" : "rect",
+            life: 62 + Math.floor(Math.random() * 34)
+          });
+        }
+        if (!confettiRaf) confettiRaf = requestAnimationFrame(stepConfetti);
+      }
+
+      // Reactive 10-bar audio visualizer loop (CORS-safe on file:/// and HTTPS)
+      const activeEqBars = new Set();
+      let eqRaf = null;
+      function animateVisualizers(now) {
+        if (activeEqBars.size === 0 || reducedMotion.matches) {
+          eqRaf = null;
+          return;
+        }
+        const t = now * 0.0055;
+        activeEqBars.forEach((eqEl) => {
+          const bars = eqEl.children;
+          for (let i = 0; i < bars.length; i++) {
+            const wave = 0.5 + 0.32 * Math.sin(t * (1.35 + i * 0.24) + i * 0.9) + 0.24 * Math.cos(t * (2.1 - i * 0.13) + i * 1.7);
+            const h = Math.min(1, Math.max(0.16, wave));
+            bars[i].style.transform = `scaleY(${h.toFixed(2)})`;
+          }
+        });
+        eqRaf = requestAnimationFrame(animateVisualizers);
+      }
+      function setEqActive(eqEl, on) {
+        if (!eqEl) return;
+        if (on && !reducedMotion.matches) {
+          activeEqBars.add(eqEl);
+          if (!eqRaf) eqRaf = requestAnimationFrame(animateVisualizers);
+        } else {
+          activeEqBars.delete(eqEl);
+          Array.from(eqEl.children).forEach((bar) => { bar.style.transform = "scaleY(0.16)"; });
         }
       }
 
@@ -5826,8 +7524,8 @@
           const isSkipped = skippedSlides.has(s.id);
           btn.className = `subslide-pill${isSkipped ? " is-skipped" : ""}`;
           if (s.id === activeSlideId) btn.setAttribute("aria-current", "step");
-          btn.innerHTML = `<span class="pill-code">${s.id}</span><span class="pill-title">${s.shortTitle}</span>${isSkipped ? '<span class="pill-skip-tag">Skipped</span>' : ""}`;
-          btn.addEventListener("click", () => goToSlideById(s.id));
+          btn.innerHTML = `<span class="pill-code">${s.id}</span><span class="pill-title">${s.shortTitle}</span>${s.optional && !isSkipped ? '<span class="pill-opt-tag">Opt</span>' : ""}${isSkipped ? '<span class="pill-skip-tag">Skipped</span>' : ""}`;
+          btn.addEventListener("click", () => { SFX.click(); goToSlideById(s.id); });
           subslideBar.appendChild(btn);
         });
       }
@@ -5929,6 +7627,7 @@
 
       tabs.forEach((tab, idx) => {
         tab.addEventListener("click", () => {
+          SFX.click();
           const slides = getLessonSlides();
           const stageId = tab.dataset.stage;
           const stageSlides = slides.map((s, i) => ({ s, i })).filter((x) => x.s.stage === stageId);
@@ -5972,11 +7671,24 @@
       });
 
       const decodeDialog = $("decode-dialog");
+      const blackoutOverlay = $("blackout-overlay");
       document.addEventListener("keydown", (e) => {
-        if (document.body.dataset.view !== "lesson") return;
         if (decodeDialog.open || overviewDialog.open) return;
         const tag = e.target && e.target.tagName;
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (!blackoutOverlay.hidden && (e.key === "Escape" || e.key === "b" || e.key === "B")) {
+          e.preventDefault();
+          setBlackout(false);
+          return;
+        }
+        if ((e.key === "b" || e.key === "B") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          setBlackout(blackoutOverlay.hidden);
+          return;
+        }
+        if (!blackoutOverlay.hidden) return;
+        if (document.body.dataset.view !== "lesson") return;
 
         if (e.key === " " && activeTrackKey) {
           if (tag === "BUTTON" || tag === "A" || (e.target && e.target.closest && (e.target.closest('[role="tablist"]') || e.target.closest('[role="slider"]')))) return;
@@ -6049,7 +7761,7 @@
             jump.innerHTML = `
               <span class="overview-tile-top">
                 <span class="overview-code">${s.id}</span>
-                <span class="overview-pace">${s.pace}</span>
+                <span class="overview-pace">${s.optional ? "OPT · " : ""}${s.pace}</span>
               </span>
               <span class="overview-tile-title">${s.title}</span>
               ${s.cue ? `<span class="overview-cue">${s.cue}</span>` : ""}
@@ -6105,6 +7817,30 @@
       $("btn-overview-close").addEventListener("click", () => closeTopLayer(overviewDialog, "close"));
       $("btn-overview-done").addEventListener("click", () => closeTopLayer(overviewDialog, "done"));
       btnRestoreSkipped.addEventListener("click", () => {
+        SFX.click();
+        const slides = getLessonSlides();
+        skippedSlides.clear();
+        renderOverview();
+        renderSubslideBar(slides[currentSlideIdx].stage, slides[currentSlideIdx].id);
+        updateBottomChrome();
+      });
+
+      $("btn-preset-20").addEventListener("click", () => {
+        SFX.click();
+        const slides = getLessonSlides();
+        skippedSlides.clear();
+        slides.forEach((s) => { if (s.optional) skippedSlides.add(s.id); });
+        if (skippedSlides.has(slides[currentSlideIdx].id)) {
+          const first = slides.findIndex((s) => !skippedSlides.has(s.id));
+          if (first !== -1) goToSlide(first);
+        }
+        renderOverview();
+        renderSubslideBar(slides[currentSlideIdx].stage, slides[currentSlideIdx].id);
+        updateBottomChrome();
+      });
+
+      $("btn-preset-50").addEventListener("click", () => {
+        SFX.click();
         const slides = getLessonSlides();
         skippedSlides.clear();
         renderOverview();
@@ -6198,6 +7934,7 @@
         if (on) flipped.add(card.id); else flipped.delete(card.id);
         el.classList.toggle("flipped", on);
         el.setAttribute("aria-pressed", String(on));
+        SFX.flip();
       }
 
       WARMUP_CARDS.forEach((card, i) => {
@@ -6505,7 +8242,7 @@
                 <button type="button" class="btn scrub-btn" data-role="btn-fwd-5" aria-label="Skip forward 5 seconds">+5s ↻</button>
                 <button type="button" class="btn" data-role="btn-restart">↺ Restart</button>
                 <button type="button" class="btn btn-toggle" data-role="btn-speed" aria-pressed="true">Speed: Clear 0.9×</button>
-                <span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+                <span class="eq" data-role="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
                 <span class="source-indicator" data-role="source-label">Built-In Voice</span>
               </div>
               <div class="time-readout" data-role="time-readout">0:00 / ${formatTime(cfg.totalDuration)}</div>
@@ -6577,6 +8314,7 @@
         const btnFwd5 = q("btn-fwd-5");
         const btnRestart = q("btn-restart");
         const btnSpeed = q("btn-speed");
+        const eqEl = q("eq");
         const sourceLabel = q("source-label");
         const timeReadout = q("time-readout");
         const progressTrack = q("progress-track");
@@ -6816,6 +8554,7 @@
         function updateUI() {
           btnPlay.textContent = isPlaying ? "❚❚ Pause" : "▶ Play";
           playerCard.classList.toggle("is-playing", isPlaying);
+          setEqActive(eqEl, isPlaying);
           updateProgress();
           renderTicks();
           if (!calPanel.hidden) updateCalUI();
@@ -6893,6 +8632,9 @@
           isPlaying = false;
           statusEl.textContent = "Finished — tap Restart to replay";
           if (listenMode === "first") readyWrap.hidden = false;
+          SFX.fanfare();
+          const r = playerCard.getBoundingClientRect();
+          burst(pageConfetti, r.left + r.width / 2, r.top + 80, 32, 1.15);
           updateUI();
         }
 
@@ -7011,6 +8753,7 @@
         }
 
         function handleBuzz() {
+          SFX.buzz();
           const match = findAlertTarget();
           if (match) { openDecodeModal(cfg.key, match.id); return; }
           const remaining = cfg.targets.filter((t) => !targetState.get(t.id).flagged).length;
@@ -7325,12 +9068,14 @@
               meaningFeedback.className = "quiz-feedback ok";
               meaningFeedback.textContent = `✓ Spot on! ${tc.cfg.plainNotePrefix || "Plain English"}: “${t.plain}”`;
               meaningFeedback.hidden = false;
+              SFX.correct();
               burstFromDialog(b, 28, 1);
               tc.updateCounters(s.meaningFirst);
               if (s.trickSolved) celebrateDialog();
             } else {
               b.classList.add("answer-wrong");
               replayClass(b, "shake");
+              SFX.wrong();
               badge.textContent = "✕ Not quite";
               meaningFeedback.className = "quiz-feedback bad";
               meaningFeedback.textContent = "✕ Not quite — check who did the action and what the phrase leaves out. Try again!";
@@ -7377,6 +9122,7 @@
               trickFeedback.className = "quiz-feedback ok";
               trickFeedback.textContent = formatTrickOverlapMessage(t.tricks, s.pickedTricks, t.explanation);
               trickFeedback.hidden = false;
+              SFX.correct();
               burstFromDialog(b, firstSolve ? 24 : 16, firstSolve ? 0.9 : 0.65);
               if (firstSolve) {
                 tc.updateCounters(s.trickFirst);
@@ -7385,6 +9131,7 @@
             } else {
               b.classList.add("answer-wrong");
               replayClass(b, "shake");
+              SFX.wrong();
               badge.textContent = "✕ Try again";
               if (!s.trickSolved) {
                 trickFeedback.className = "quiz-feedback bad";
@@ -7408,6 +9155,7 @@
       }
 
       function celebrateDialog() {
+        SFX.fanfare();
         const d = decodeDialog.getBoundingClientRect();
         burst(dialogConfetti, d.width / 2, 90, 38, 1.35);
       }
@@ -7490,8 +9238,22 @@
         reelStrip.style.transition = "transform 2.2s cubic-bezier(0.12, 0.8, 0.2, 1.04)";
         reelStrip.style.transform = `translateY(${-(items.length - 1) * h}px)`;
 
+        let tickStep = 0;
+        const spinTicks = setInterval(() => {
+          tickStep++;
+          SFX.tick(false);
+          if (tickStep >= 11) clearInterval(spinTicks);
+        }, 165);
+
         let done = false;
-        const finish = () => { if (!done) { done = true; landScenario(next); } };
+        const finish = () => {
+          if (!done) {
+            done = true;
+            clearInterval(spinTicks);
+            SFX.correct();
+            landScenario(next);
+          }
+        };
         reelStrip.addEventListener("transitionend", finish, { once: true });
         setTimeout(finish, 2600);
       });
@@ -7532,7 +9294,7 @@
         updateBuzzCounter(false);
       });
 
-      // 60s countdown + Web Audio chime
+      // 60s countdown + Web Audio chime (synced with global SFX engine)
       const TIMER_TOTAL = 60;
       const timerBox = $("timer-display-box");
       const timerNumber = $("timer-number");
@@ -7541,39 +9303,9 @@
       const btnSound = $("btn-sound-toggle");
       let remaining = TIMER_TOTAL;
       let timerId = null;
-      let soundOn = true;
-      let audioCtx = null;
 
-      function ensureAudioCtx() {
-        try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return null;
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          return audioCtx;
-        } catch (_e) { return null; }
-      }
-
-      function chime() {
-        if (!soundOn) return;
-        const ctx = ensureAudioCtx();
-        if (!ctx) return;
-        try {
-          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "triangle";
-            osc.frequency.value = f;
-            const t0 = ctx.currentTime + i * 0.15;
-            gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.6);
-            osc.connect(gain).connect(ctx.destination);
-            osc.start(t0);
-            osc.stop(t0 + 0.65);
-          });
-        } catch (_e) { /* ignore */ }
-      }
+      function ensureAudioCtx() { return getSfxCtx(); }
+      function chime() { SFX.fanfare(); }
 
       function renderTimer() {
         timerNumber.textContent = formatTime(remaining);
@@ -7588,25 +9320,14 @@
       function stopTimer() { if (timerId !== null) { clearInterval(timerId); timerId = null; } }
       timerStoppers.push(stopTimer);
 
-      function syncSoundButtons() {
-        const l1 = $("btn-sound-toggle");
-        const l3 = $("btn-l3-sound-toggle");
-        [l1, l3].forEach((b) => {
-          if (!b) return;
-          b.setAttribute("aria-pressed", String(soundOn));
-          b.textContent = soundOn ? "🔔 Sound: On" : "🔕 Sound: Off";
-        });
-      }
+      function syncSoundButtons() { syncAllSfxButtons(); }
 
-      btnSound.addEventListener("click", () => {
-        soundOn = !soundOn;
-        syncSoundButtons();
-        if (soundOn) ensureAudioCtx();
-      });
+      btnSound.addEventListener("click", () => setSfxEnabled(!sfxEnabled));
 
       $("btn-timer-start").addEventListener("click", () => {
         if (timerId !== null) return;
         ensureAudioCtx();
+        SFX.click();
         if (remaining <= 0) {
           remaining = TIMER_TOTAL;
           timesUp.hidden = true;
@@ -7616,7 +9337,10 @@
         timerId = setInterval(() => {
           remaining = Math.max(0, remaining - 1);
           renderTimer();
-          if (remaining <= 5) replayClass(timerNumber, "tick");
+          if (remaining > 0 && remaining <= 5) {
+            replayClass(timerNumber, "tick");
+            SFX.tick(true);
+          }
           if (remaining === 0) {
             stopTimer();
             timesUp.hidden = false;
@@ -7694,24 +9418,43 @@
       });
 
       /* =================================================================
-         SLIDE 4C — Exit Ticket & Total Score Summary
+         SLIDE 4E — Exit Ticket & Dynamic Total Score Summary
          ================================================================= */
       const btnFinish = $("btn-finish-score");
       const finalScoreboard = $("final-scoreboard");
       const finalRank = $("final-rank");
 
+      function trackAttempted(key) {
+        const tc = trackControllers.get(key);
+        if (!tc) return false;
+        let any = false;
+        tc.targetState.forEach((s) => { if (s.flagged) any = true; });
+        return any;
+      }
+
       btnFinish.addEventListener("click", () => {
-        const t1 = trackControllers.get("t1").getScore();
-        const t2 = trackControllers.get("t2").getScore();
+        const s1 = trackControllers.get("t1").getScore();
+        const s2 = trackControllers.get("t2").getScore();
+        const s3 = trackControllers.get("t3").getScore();
+        const s4 = trackControllers.get("t4").getScore();
+        const did3 = trackAttempted("t3");
+        const did4 = trackAttempted("t4");
+
         let drill = 0;
         drillState.forEach((s) => { if (s.solved) drill++; });
-        const total = t1 + t2;
-        const pct = Math.round((total / 20) * 100);
 
-        $("final-t1").textContent = `${t1} / 10`;
-        $("final-t2").textContent = `${t2} / 10`;
+        const total = s1 + s2 + (did3 ? s3 : 0) + (did4 ? s4 : 0);
+        const maxListening = 20 + (did3 ? 10 : 0) + (did4 ? 10 : 0);
+        const pct = Math.round((total / maxListening) * 100);
+
+        $("final-t1").textContent = `${s1} / 10`;
+        $("final-t2").textContent = `${s2} / 10`;
+        $("final-t3").textContent = `${s3} / 10`;
+        $("final-t4").textContent = `${s4} / 10`;
+        $("tile-final-t3").hidden = !did3;
+        $("tile-final-t4").hidden = !did4;
         $("final-drill").textContent = `${drill} / ${DRILL_ITEMS.length}`;
-        $("final-total").textContent = `${total} / 20 (${pct}%)`;
+        $("final-total").textContent = `${total} / ${maxListening} (${pct}%)`;
 
         let rank = "🌱 First-Year Intern — Keep listening!";
         if (pct >= 90) rank = "🏆 Dean of Plain English — Nothing gets past you!";
@@ -7724,6 +9467,7 @@
         replayClass(finalScoreboard, "scoreboard-grid");
         replayClass(finalRank, "rank-banner");
 
+        SFX.fanfare();
         const r = btnFinish.getBoundingClientRect();
         burst(pageConfetti, r.left + r.width / 2, r.top + r.height / 2, 56, 1.6);
       });
@@ -7766,6 +9510,7 @@
           if (on) l2Flipped.add(card.id); else l2Flipped.delete(card.id);
           el.classList.toggle("flipped", on);
           el.setAttribute("aria-pressed", String(on));
+          SFX.flip();
           updateL2Warmup();
         });
         l2CardEls.push(el);
@@ -8040,20 +9785,20 @@
       function stopL3Timer() { if (l3TimerId !== null) { clearInterval(l3TimerId); l3TimerId = null; } }
       timerStoppers.push(stopL3Timer);
 
-      btnL3Sound.addEventListener("click", () => {
-        soundOn = !soundOn;
-        syncSoundButtons();
-        if (soundOn) ensureAudioCtx();
-      });
+      btnL3Sound.addEventListener("click", () => setSfxEnabled(!sfxEnabled));
 
       $("btn-l3-timer-start").addEventListener("click", () => {
         if (l3TimerId !== null) return;
         ensureAudioCtx();
+        SFX.click();
         if (l3Rem <= 0) { l3Rem = 30; l3TimesUp.hidden = true; l3TimerBox.classList.remove("times-up"); renderL3Timer(); }
         l3TimerId = setInterval(() => {
           l3Rem = Math.max(0, l3Rem - 1);
           renderL3Timer();
-          if (l3Rem <= 5) replayClass(l3TimerNum, "tick");
+          if (l3Rem > 0 && l3Rem <= 5) {
+            replayClass(l3TimerNum, "tick");
+            SFX.tick(true);
+          }
           if (l3Rem === 0) {
             stopL3Timer();
             l3TimesUp.hidden = false;
@@ -8087,9 +9832,581 @@
         $("l3-final-rank").hidden = false;
         replayClass($("l3-scoreboard"), "scoreboard-grid");
         replayClass($("l3-final-rank"), "rank-banner");
+        SFX.fanfare();
         const r = $("btn-l3-finish").getBoundingClientRect();
         burst(pageConfetti, r.left + r.width / 2, r.top + r.height / 2, 50, 1.5);
       });
+
+      /* =================================================================
+         CLASSROOM UTILITIES: Tools Drawer, Team Scoreboard, Scratchpad, Blackout
+         ================================================================= */
+      const btnToolsToggle = $("btn-tools-toggle");
+      const toolsDrawer = $("tools-drawer");
+      const btnToolTeams = $("btn-tool-teams");
+      const btnToolPad = $("btn-tool-scratchpad");
+      const btnToolBlackout = $("btn-tool-blackout");
+      const teamScoreboard = $("team-scoreboard");
+      const teamAScoreEl = $("team-a-score");
+      const teamBScoreEl = $("team-b-score");
+      const scratchpadDrawer = $("scratchpad-drawer");
+      const scratchpadText = $("scratchpad-text");
+      const scratchpadStatus = $("scratchpad-status");
+      const blackoutHeading = $("blackout-heading");
+
+      btnToolsToggle.addEventListener("click", () => {
+        SFX.click();
+        const open = toolsDrawer.hidden;
+        toolsDrawer.hidden = !open;
+        btnToolsToggle.setAttribute("aria-expanded", String(open));
+      });
+
+      // Team Scoreboard (persisted in localStorage)
+      let teamScores = { a: 0, b: 0 };
+      try {
+        const raw = localStorage.getItem("cs-teams");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Number.isFinite(parsed.a) && Number.isFinite(parsed.b)) teamScores = parsed;
+        }
+      } catch (_e) { /* ignore */ }
+
+      function renderTeams() {
+        teamAScoreEl.textContent = String(teamScores.a);
+        teamBScoreEl.textContent = String(teamScores.b);
+        try { localStorage.setItem("cs-teams", JSON.stringify(teamScores)); } catch (_e) { /* ignore */ }
+      }
+
+      function setTeamsOpen(open) {
+        teamScoreboard.hidden = !open;
+        btnToolTeams.setAttribute("aria-pressed", String(open));
+      }
+
+      function awardTeam(team, delta, triggerEl) {
+        teamScores[team] = Math.max(0, teamScores[team] + delta);
+        renderTeams();
+        if (delta > 0) {
+          SFX.correct();
+          if (triggerEl) {
+            const r = triggerEl.getBoundingClientRect();
+            burst(pageConfetti, r.left + r.width / 2, r.top + r.height / 2, 18, 0.8);
+          }
+        } else {
+          SFX.click();
+        }
+      }
+
+      btnToolTeams.addEventListener("click", () => { SFX.click(); setTeamsOpen(teamScoreboard.hidden); });
+      $("btn-team-close").addEventListener("click", () => { SFX.click(); setTeamsOpen(false); });
+      $("btn-team-a-plus").addEventListener("click", (e) => awardTeam("a", 1, e.currentTarget));
+      $("btn-team-a-minus").addEventListener("click", () => awardTeam("a", -1));
+      $("btn-team-b-plus").addEventListener("click", (e) => awardTeam("b", 1, e.currentTarget));
+      $("btn-team-b-minus").addEventListener("click", () => awardTeam("b", -1));
+      $("btn-team-reset").addEventListener("click", () => { SFX.click(); teamScores = { a: 0, b: 0 }; renderTeams(); });
+      renderTeams();
+
+      // Live Scratchpad (persisted in localStorage)
+      let padFontSize = 24;
+      try {
+        const savedPad = localStorage.getItem("cs-scratchpad");
+        if (savedPad) scratchpadText.value = savedPad;
+      } catch (_e) { /* ignore */ }
+
+      function setPadOpen(open) {
+        scratchpadDrawer.hidden = !open;
+        btnToolPad.setAttribute("aria-pressed", String(open));
+        if (open) scratchpadText.focus();
+      }
+      btnToolPad.addEventListener("click", () => { SFX.click(); setPadOpen(scratchpadDrawer.hidden); });
+      $("btn-pad-close").addEventListener("click", () => { SFX.click(); setPadOpen(false); });
+      scratchpadText.addEventListener("input", () => {
+        try { localStorage.setItem("cs-scratchpad", scratchpadText.value); } catch (_e) { /* ignore */ }
+        scratchpadStatus.textContent = "Saved automatically";
+      });
+      $("btn-pad-smaller").addEventListener("click", () => {
+        SFX.click();
+        padFontSize = Math.max(16, padFontSize - 3);
+        scratchpadText.style.fontSize = `${padFontSize}px`;
+      });
+      $("btn-pad-larger").addEventListener("click", () => {
+        SFX.click();
+        padFontSize = Math.min(40, padFontSize + 3);
+        scratchpadText.style.fontSize = `${padFontSize}px`;
+      });
+      $("btn-pad-clear").addEventListener("click", () => {
+        SFX.click();
+        scratchpadText.value = "";
+        try { localStorage.removeItem("cs-scratchpad"); } catch (_e) { /* ignore */ }
+        scratchpadStatus.textContent = "Cleared";
+      });
+      $("btn-pad-copy").addEventListener("click", async () => {
+        SFX.click();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(scratchpadText.value);
+            scratchpadStatus.textContent = "Copied notes to clipboard!";
+          } else {
+            scratchpadText.select();
+            scratchpadStatus.textContent = "Selected — press Ctrl+C";
+          }
+        } catch (_e) {
+          scratchpadStatus.textContent = "Select text and press Ctrl+C";
+        }
+      });
+
+      // Blackout / Eyes Up Overlay
+      function setBlackout(on) {
+        blackoutOverlay.hidden = !on;
+        btnToolBlackout.setAttribute("aria-pressed", String(on));
+        if (on) {
+          trackControllers.forEach((tc) => tc.pause());
+          SFX.click();
+        } else {
+          SFX.click();
+        }
+      }
+      btnToolBlackout.addEventListener("click", () => setBlackout(blackoutOverlay.hidden));
+      blackoutOverlay.addEventListener("click", (e) => {
+        const modeBtn = e.target && e.target.closest ? e.target.closest("[data-blackout-msg]") : null;
+        if (modeBtn) {
+          e.stopPropagation();
+          SFX.click();
+          blackoutHeading.textContent = modeBtn.dataset.blackoutMsg;
+          blackoutOverlay.querySelectorAll("[data-blackout-msg]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === modeBtn));
+          });
+          return;
+        }
+        setBlackout(false);
+      });
+
+      /* =================================================================
+         NEW SLIDE 1D — Real or Fake Jargon?
+         ================================================================= */
+      const rfGrid = $("rf-grid");
+      const rfCounter = $("rf-counter");
+      let rfScore = 0;
+      const rfAnswered = new Set();
+
+      function renderRealOrFake() {
+        rfGrid.innerHTML = "";
+        rfScore = 0;
+        rfAnswered.clear();
+        rfCounter.innerHTML = `Score <strong>0</strong> / ${REAL_OR_FAKE_ITEMS.length}`;
+
+        REAL_OR_FAKE_ITEMS.forEach((item, i) => {
+          const card = document.createElement("div");
+          card.className = "card rf-card";
+          card.style.setProperty("--i", i);
+
+          const phrase = document.createElement("p");
+          phrase.className = "rf-phrase";
+          phrase.textContent = item.phrase;
+
+          const row = document.createElement("div");
+          row.className = "rf-vote-row";
+          const btnReal = document.createElement("button");
+          btnReal.type = "button";
+          btnReal.className = "btn rf-vote-btn";
+          btnReal.textContent = "🏢 Real Jargon";
+          const btnFake = document.createElement("button");
+          btnFake.type = "button";
+          btnFake.className = "btn rf-vote-btn";
+          btnFake.textContent = "🤡 Made Up";
+
+          const rev = document.createElement("div");
+          rev.className = "rf-reveal";
+          rev.hidden = true;
+
+          function vote(guessReal, btnEl) {
+            if (rfAnswered.has(item.id)) return;
+            rfAnswered.add(item.id);
+            const ok = guessReal === item.isReal;
+            if (ok) {
+              rfScore++;
+              btnEl.classList.add("is-right");
+              SFX.correct();
+              const r = btnEl.getBoundingClientRect();
+              burst(pageConfetti, r.left + r.width / 2, r.top + r.height / 2, 18, 0.8);
+            } else {
+              btnEl.classList.add("is-wrong");
+              (item.isReal ? btnReal : btnFake).classList.add("is-right");
+              replayClass(btnEl, "shake");
+              SFX.wrong();
+            }
+            rev.innerHTML = `<strong>${ok ? "✓ Right!" : "✕ Gotcha!"}</strong> ${item.note}`;
+            rev.hidden = false;
+            rfCounter.innerHTML = `Score <strong>${rfScore}</strong> / ${REAL_OR_FAKE_ITEMS.length}`;
+            replayClass(rfCounter, "bump");
+            if (rfAnswered.size === REAL_OR_FAKE_ITEMS.length) SFX.fanfare();
+          }
+
+          btnReal.addEventListener("click", () => vote(true, btnReal));
+          btnFake.addEventListener("click", () => vote(false, btnFake));
+          row.append(btnReal, btnFake);
+          card.append(phrase, row, rev);
+          rfGrid.appendChild(card);
+        });
+      }
+      $("btn-rf-reset").addEventListener("click", () => { SFX.click(); renderRealOrFake(); });
+      renderRealOrFake();
+
+      /* =================================================================
+         NEW SLIDE 1E — Tone Thermometer (Single-Tap 1→4 Ranking)
+         ================================================================= */
+      const thermoList = $("thermo-list");
+      const thermoLead = $("thermo-lead");
+      const thermoFeedback = $("thermo-feedback");
+      const btnThermoSet = $("btn-thermo-set");
+      let thermoSetIdx = 0;
+      let thermoPicks = []; // ordered array of item ids
+
+      function renderThermo() {
+        const set = THERMO_SETS[thermoSetIdx];
+        thermoLead.textContent = `${set.title} — Tap the 4 statements in order from 1 (Brutally Honest) to 4 (Peak Spin).`;
+        btnThermoSet.textContent = `Switch Topic (${thermoSetIdx + 1} / ${THERMO_SETS.length})`;
+        thermoList.innerHTML = "";
+        thermoFeedback.hidden = true;
+
+        set.items.forEach((item) => {
+          const rankIdx = thermoPicks.indexOf(item.id);
+          const pickedRank = rankIdx >= 0 ? rankIdx + 1 : 0;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "thermo-card";
+          if (pickedRank) b.dataset.picked = String(pickedRank);
+          b.dataset.itemId = item.id;
+          b.innerHTML = `
+            <span class="thermo-badge">${pickedRank ? pickedRank : "?"}</span>
+            <div>
+              <p class="thermo-text">${item.text}</p>
+              <div class="thermo-status">${pickedRank ? `Ranked #${pickedRank} · tap to unrank` : "Tap to assign next rank"}</div>
+            </div>`;
+          b.addEventListener("click", () => {
+            const idx = thermoPicks.indexOf(item.id);
+            if (idx >= 0) thermoPicks.splice(idx, 1);
+            else if (thermoPicks.length < 4) thermoPicks.push(item.id);
+            SFX.click();
+            renderThermo();
+          });
+          thermoList.appendChild(b);
+        });
+      }
+
+      $("btn-thermo-check").addEventListener("click", () => {
+        const set = THERMO_SETS[thermoSetIdx];
+        if (thermoPicks.length < 4) {
+          SFX.wrong();
+          thermoFeedback.textContent = "Tap all 4 statements in order (1 → 4) before checking!";
+          thermoFeedback.hidden = false;
+          replayClass(thermoFeedback, "shake");
+          return;
+        }
+        let right = 0;
+        thermoList.querySelectorAll(".thermo-card").forEach((el) => {
+          const item = set.items.find((x) => x.id === el.dataset.itemId);
+          const picked = thermoPicks.indexOf(item.id) + 1;
+          const ok = picked === item.rank;
+          if (ok) right++;
+          el.classList.toggle("is-correct-rank", ok);
+          el.classList.toggle("is-wrong-rank", !ok);
+          el.querySelector(".thermo-status").textContent = ok
+            ? `✓ Spot on! Level ${item.rank}`
+            : `Actual Level ${item.rank} (you picked #${picked})`;
+        });
+        thermoFeedback.hidden = false;
+        if (right === 4) {
+          thermoFeedback.textContent = "🎉 Perfect 4 / 4! You nailed the full register ladder from blunt to peak corporate fog.";
+          SFX.fanfare();
+          const r = $("btn-thermo-check").getBoundingClientRect();
+          burst(pageConfetti, r.left + r.width / 2, r.top + r.height / 2, 42, 1.3);
+        } else {
+          thermoFeedback.textContent = `${right} / 4 in the exact spot — compare how Level 3 hides blame while Level 4 sounds weirdly celebratory!`;
+          SFX.correct();
+        }
+      });
+
+      $("btn-thermo-reset").addEventListener("click", () => { SFX.click(); thermoPicks = []; renderThermo(); });
+      btnThermoSet.addEventListener("click", () => {
+        SFX.click();
+        thermoSetIdx = (thermoSetIdx + 1) % THERMO_SETS.length;
+        thermoPicks = [];
+        renderThermo();
+      });
+      renderThermo();
+
+      /* =================================================================
+         NEW SLIDE 4C — Email Detox (Live Redliner + Honesty Meter)
+         ================================================================= */
+      const detoxMeta = $("detox-meta");
+      const detoxBody = $("detox-body");
+      const honestyBar = $("honesty-bar");
+      const honestyFill = $("honesty-fill");
+      const honestyPct = $("honesty-pct");
+      const btnDetoxSwitch = $("btn-detox-switch");
+      let detoxIdx = 0;
+      const detoxDone = new Set();
+
+      function getDetoxTotal() {
+        let n = 0;
+        DETOX_EMAILS[detoxIdx].paragraphs.forEach((p) => p.forEach((seg) => { if (seg.id) n++; }));
+        return n;
+      }
+
+      function updateHonestyMeter(celebrate = false) {
+        const total = getDetoxTotal();
+        const pct = total ? Math.round((detoxDone.size / total) * 100) : 0;
+        honestyFill.style.width = `${pct}%`;
+        honestyPct.textContent = `${pct}%`;
+        honestyBar.setAttribute("aria-valuenow", String(pct));
+        if (celebrate && pct === 100) {
+          SFX.fanfare();
+          const r = honestyPct.getBoundingClientRect();
+          burst(pageConfetti, r.left, r.top + r.height / 2, 48, 1.4);
+        }
+      }
+
+      function renderDetoxEmail() {
+        const em = DETOX_EMAILS[detoxIdx];
+        btnDetoxSwitch.textContent = `Switch Email (${detoxIdx + 1} / ${DETOX_EMAILS.length})`;
+        detoxMeta.innerHTML = `
+          <div><strong>From:</strong> ${em.from}</div>
+          <div><strong>To:</strong> ${em.to}</div>
+          <div style="grid-column: 1 / -1;"><strong>Subject:</strong> ${em.subject}</div>`;
+        detoxBody.innerHTML = "";
+
+        em.paragraphs.forEach((parts) => {
+          const p = document.createElement("p");
+          parts.forEach((seg) => {
+            if (!seg.id) {
+              p.appendChild(document.createTextNode(seg.t));
+            } else {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              const on = detoxDone.has(seg.id);
+              btn.className = `detox-btn${on ? " is-detoxed" : ""}`;
+              btn.setAttribute("aria-pressed", String(on));
+              btn.innerHTML = on
+                ? `<span class="detox-strike">${seg.corp}</span>✓ ${seg.plain}`
+                : seg.corp;
+              btn.addEventListener("click", () => {
+                const nowOn = !detoxDone.has(seg.id);
+                if (nowOn) detoxDone.add(seg.id); else detoxDone.delete(seg.id);
+                btn.classList.toggle("is-detoxed", nowOn);
+                btn.setAttribute("aria-pressed", String(nowOn));
+                btn.innerHTML = nowOn
+                  ? `<span class="detox-strike">${seg.corp}</span>✓ ${seg.plain}`
+                  : seg.corp;
+                if (nowOn) {
+                  SFX.correct();
+                  const r = btn.getBoundingClientRect();
+                  burst(pageConfetti, r.left + r.width / 2, r.top + r.height / 2, 14, 0.65);
+                } else {
+                  SFX.click();
+                }
+                updateHonestyMeter(nowOn);
+              });
+              p.appendChild(btn);
+            }
+          });
+          detoxBody.appendChild(p);
+        });
+        updateHonestyMeter(false);
+      }
+
+      $("btn-detox-all").addEventListener("click", () => {
+        DETOX_EMAILS[detoxIdx].paragraphs.forEach((p) => p.forEach((seg) => { if (seg.id) detoxDone.add(seg.id); }));
+        renderDetoxEmail();
+        updateHonestyMeter(true);
+      });
+      $("btn-detox-reset").addEventListener("click", () => { SFX.click(); detoxDone.clear(); renderDetoxEmail(); });
+      btnDetoxSwitch.addEventListener("click", () => {
+        SFX.click();
+        detoxIdx = (detoxIdx + 1) % DETOX_EMAILS.length;
+        detoxDone.clear();
+        renderDetoxEmail();
+      });
+      renderDetoxEmail();
+
+      /* =================================================================
+         NEW SLIDE 4D — Spin-Off Showdown (Hot Seat Debate + 45s Timer)
+         ================================================================= */
+      const sdBadge = $("showdown-badge");
+      const sdTopic = $("showdown-topic");
+      const sdRoleA = $("showdown-role-a");
+      const sdRoleB = $("showdown-role-b");
+      const sdClock = $("showdown-clock");
+      let sdIdx = 0;
+      let sdRem = 45;
+      let sdTimerId = null;
+
+      function renderShowdown() {
+        const m = SHOWDOWN_PROMPTS[sdIdx];
+        sdBadge.textContent = `Matchup ${sdIdx + 1} of ${SHOWDOWN_PROMPTS.length}`;
+        sdTopic.textContent = m.topic;
+        sdRoleA.textContent = m.roleA;
+        sdRoleB.textContent = m.roleB;
+      }
+
+      function renderSdClock() {
+        sdClock.textContent = formatTime(sdRem);
+        sdClock.classList.toggle("danger", sdRem <= 5);
+        sdClock.classList.toggle("warn", sdRem > 5 && sdRem <= 12);
+      }
+
+      function stopSdTimer() { if (sdTimerId !== null) { clearInterval(sdTimerId); sdTimerId = null; } }
+      timerStoppers.push(stopSdTimer);
+
+      $("btn-sd-start").addEventListener("click", () => {
+        if (sdTimerId !== null) return;
+        SFX.click();
+        if (sdRem <= 0) { sdRem = 45; renderSdClock(); }
+        sdTimerId = setInterval(() => {
+          sdRem = Math.max(0, sdRem - 1);
+          renderSdClock();
+          if (sdRem > 0 && sdRem <= 5) { replayClass(sdClock, "tick"); SFX.tick(true); }
+          if (sdRem === 0) { stopSdTimer(); SFX.fanfare(); }
+        }, 1000);
+      });
+      $("btn-sd-pause").addEventListener("click", () => { SFX.click(); stopSdTimer(); });
+      $("btn-sd-reset").addEventListener("click", () => { SFX.click(); stopSdTimer(); sdRem = 45; renderSdClock(); });
+      $("btn-showdown-next").addEventListener("click", () => {
+        SFX.click();
+        stopSdTimer();
+        sdRem = 45;
+        renderSdClock();
+        sdIdx = (sdIdx + 1) % SHOWDOWN_PROMPTS.length;
+        renderShowdown();
+      });
+      $("btn-sd-award-a").addEventListener("click", (e) => { setTeamsOpen(true); awardTeam("a", 1, e.currentTarget); });
+      $("btn-sd-award-b").addEventListener("click", (e) => { setTeamsOpen(true); awardTeam("b", 1, e.currentTarget); });
+      renderShowdown();
+      renderSdClock();
+
+      /* =================================================================
+         NEW SLIDE L2-1B — Clickbait Speed Vote
+         ================================================================= */
+      const l2VoteGrid = $("l2-vote-grid");
+      const l2VoteCounter = $("l2-vote-counter");
+      const l2Voted = new Set();
+
+      function renderL2Votes() {
+        l2VoteGrid.innerHTML = "";
+        l2Voted.clear();
+        l2VoteCounter.innerHTML = `Voted <strong>0</strong> / ${L2_BIAS_VOTES.length}`;
+        const opts = [
+          { id: "loaded", label: "Loaded Words" },
+          { id: "balance", label: "False Balance" },
+          { id: "framing", label: "Emotional Framing" }
+        ];
+        L2_BIAS_VOTES.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "card bias-vote-card";
+          const h = document.createElement("p");
+          h.className = "bias-vote-headline";
+          h.textContent = item.headline;
+          const row = document.createElement("div");
+          row.className = "bias-vote-btns";
+          const note = document.createElement("div");
+          note.className = "rf-reveal";
+          note.hidden = true;
+
+          opts.forEach((o) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "btn bias-vote-btn";
+            b.textContent = o.label;
+            b.addEventListener("click", () => {
+              const ok = item.tricks.includes(o.id);
+              if (ok) {
+                b.classList.add("is-right");
+                SFX.correct();
+                l2Voted.add(item.id);
+                l2VoteCounter.innerHTML = `Voted <strong>${l2Voted.size}</strong> / ${L2_BIAS_VOTES.length}`;
+                note.innerHTML = `<strong>✓ Nice catch!</strong> ${item.note}`;
+                note.hidden = false;
+              } else {
+                b.classList.add("is-wrong");
+                replayClass(b, "shake");
+                SFX.wrong();
+              }
+            });
+            row.appendChild(b);
+          });
+          card.append(h, row, note);
+          l2VoteGrid.appendChild(card);
+        });
+      }
+      $("btn-l2-vote-reset").addEventListener("click", () => { SFX.click(); renderL2Votes(); });
+      renderL2Votes();
+
+      /* =================================================================
+         NEW SLIDE L3-1B — Source Credibility Ladder
+         ================================================================= */
+      const l3LadderList = $("l3-ladder-list");
+      const l3LadderFeedback = $("l3-ladder-feedback");
+      let l3LadderPicks = [];
+
+      function renderL3Ladder() {
+        l3LadderList.innerHTML = "";
+        l3LadderFeedback.hidden = true;
+        L3_LADDER_ITEMS.forEach((item) => {
+          const idx = l3LadderPicks.indexOf(item.id);
+          const picked = idx >= 0 ? idx + 1 : 0;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "thermo-card";
+          if (picked) b.dataset.picked = String(picked);
+          b.dataset.itemId = item.id;
+          b.innerHTML = `
+            <span class="thermo-badge">${picked ? picked : "?"}</span>
+            <div>
+              <p class="thermo-text">${item.text}</p>
+              <div class="thermo-status">${picked ? `Ranked #${picked} · tap to unrank` : "Tap to assign rank (1 = Rumor → 4 = Proof)"}</div>
+            </div>`;
+          b.addEventListener("click", () => {
+            const pos = l3LadderPicks.indexOf(item.id);
+            if (pos >= 0) l3LadderPicks.splice(pos, 1);
+            else if (l3LadderPicks.length < 4) l3LadderPicks.push(item.id);
+            SFX.click();
+            renderL3Ladder();
+          });
+          l3LadderList.appendChild(b);
+        });
+      }
+
+      $("btn-l3-ladder-check").addEventListener("click", () => {
+        if (l3LadderPicks.length < 4) {
+          SFX.wrong();
+          l3LadderFeedback.textContent = "Tap all 4 sources in order (1 → 4) before checking!";
+          l3LadderFeedback.hidden = false;
+          replayClass(l3LadderFeedback, "shake");
+          return;
+        }
+        let right = 0;
+        l3LadderList.querySelectorAll(".thermo-card").forEach((el) => {
+          const item = L3_LADDER_ITEMS.find((x) => x.id === el.dataset.itemId);
+          const picked = l3LadderPicks.indexOf(item.id) + 1;
+          const ok = picked === item.rank;
+          if (ok) right++;
+          el.classList.toggle("is-correct-rank", ok);
+          el.classList.toggle("is-wrong-rank", !ok);
+          el.querySelector(".thermo-status").textContent = ok
+            ? `✓ Exact match! Evidence Level ${item.rank}`
+            : `Actual Level ${item.rank} (you picked #${picked})`;
+        });
+        l3LadderFeedback.hidden = false;
+        if (right === 4) {
+          l3LadderFeedback.textContent = "🎉 Perfect 4 / 4! You separated primary audit logs from anonymous rumors cleanly.";
+          SFX.fanfare();
+          const r = $("btn-l3-ladder-check").getBoundingClientRect();
+          burst(pageConfetti, r.left + r.width / 2, r.top + r.height / 2, 42, 1.3);
+        } else {
+          l3LadderFeedback.textContent = `${right} / 4 exact — remember: primary verifiable records beat viral clips every time.`;
+          SFX.correct();
+        }
+      });
+      $("btn-l3-ladder-reset").addEventListener("click", () => { SFX.click(); l3LadderPicks = []; renderL3Ladder(); });
+      renderL3Ladder();
 
       // Boot onto the YouTube-Style Lesson Picker Hub
       renderHub();
