@@ -4017,17 +4017,17 @@
               <h2 class="panel-title">PR Spin Lab: Scenario Spinner</h2>
               <span class="pace-pill">⏱ ~3 min</span>
             </div>
-            <p class="panel-lead">Spin 1 of 8 disasters, tick off buzzwords, and deliver a 30-second PR spin.</p>
+            <p class="panel-lead">Spin 1 of 8 roleplay scenarios, tick off buzzwords, and act out a 1-minute conversation.</p>
           </div>
           <div class="header-actions">
             <button type="button" class="btn teacher-note-btn" data-note-toggle aria-expanded="false" aria-controls="tn-4A">📋 Teacher Note</button>
           </div>
-          <div class="teacher-note-wrap" id="tn-4A"><div class="teacher-note-inner"><div class="teacher-note-box"><strong>Why this works:</strong> Producing doublespeak under a 30-second clock cements pragmatic awareness — tap buzzwords live as the group speaks to keep the room energized.</div></div></div>
+          <div class="teacher-note-wrap" id="tn-4A"><div class="teacher-note-inner"><div class="teacher-note-box"><strong>Why this works:</strong> Producing doublespeak under a 1-minute clock cements pragmatic awareness — tap buzzwords live as the pair speaks to keep the room energized.</div></div></div>
         </div>
 
         <div class="card scenario-card">
           <div class="scenario-top-row">
-            <span class="crisis-badge">⚡ Campus Crisis · 8 Scenarios</span>
+            <span class="crisis-badge">⚡ Roleplay Prompt · 8 Scenarios</span>
             <button type="button" class="btn btn-marigold btn-spin" id="btn-spin-scenario"><span class="dice" aria-hidden="true">🎲</span> SPIN SCENARIO</button>
           </div>
           <div class="reel-frame" id="reel-frame">
@@ -4056,12 +4056,12 @@
 
           <div class="card lab-card">
             <div class="lab-card-header">
-              <h3 class="lab-card-title">30-Second Pitch</h3>
+              <h3 class="lab-card-title">1-Minute Roleplay</h3>
               <button type="button" class="btn btn-sm btn-toggle" id="btn-sound-toggle" aria-pressed="true">🔔 Sound: On</button>
             </div>
 
             <div class="timer-display-box" id="timer-display-box">
-              <div class="timer-number" id="timer-number">0:30</div>
+              <div class="timer-number" id="timer-number">1:00</div>
               <div class="timer-bar-track"><div class="timer-bar-fill" id="timer-bar-fill"></div></div>
               <div class="times-up-banner" id="times-up-banner" role="alert" hidden>Time's up!</div>
             </div>
@@ -4712,7 +4712,7 @@
             { id: "2C", stage: "2", title: "Euphemism vs. Jargon (Overlap!)", shortTitle: "Overlap & Combo", pace: "~1–2 min", cue: "Optional skip if short on time" },
             { id: "3A", stage: "3", title: "Track 1: Dean's Faculty Meeting", shortTitle: "Track 1: Dean", pace: "~4 min", trackKey: "t1", cue: "1st gist, 2nd flag #1–#5 + Plain" },
             { id: "3B", stage: "3", title: "Track 2: Campus LMS Outage Call", shortTitle: "Track 2: Campus LMS", pace: "~4 min", trackKey: "t2", cue: "1st gist, 2nd flag #1–#5 + Plain" },
-            { id: "4A", stage: "4", title: "Scenario Spinner + Timer", shortTitle: "Spinner + Lab", pace: "~3 min", cue: "Tap buzzwords live during 30s spin" },
+            { id: "4A", stage: "4", title: "Scenario Spinner + Timer", shortTitle: "Spinner + Lab", pace: "~3 min", cue: "Tap buzzwords live during 1-min roleplay" },
             { id: "4B", stage: "4", title: "Role-Play Rewrite Challenge", shortTitle: "Rewrite", pace: "~2 min", cue: "Nominalize bad verbs & drop agents" },
             { id: "4C", stage: "4", title: "Exit Ticket & Total Score", shortTitle: "Exit Ticket", pace: "~1 min", cue: "2 quick prompts + class score" }
           ],
@@ -4862,28 +4862,28 @@
          ================================================================= */
       const PREDICTIONS = [
         {
-          quote: "“We are transitioning the office kitchen to a self-directed, BYO hydration model.”",
-          hint: "Picture the breakroom coffee corner — what free perk just disappeared?"
+          quote: "“We are pausing the free coffee program to focus on our budget.”",
+          hint: "Free coffee is gone."
         },
         {
-          quote: "“Team members are invited to embrace flexible, non-monetary weekend enrichment opportunities.”",
-          hint: "Look at “non-monetary” and “weekend” — what are they actually asking you to do?"
+          quote: "“Team members are invited to help out with extra weekend tasks.”",
+          hint: "Unpaid weekend work."
         },
         {
-          quote: "“Due to shifting project priorities, your role is being realigned to an external-facing journey.”",
-          hint: "If your job is suddenly “external-facing”, are you staying at the company?"
+          quote: "“We're taking a quick step back to rethink our plans.”",
+          hint: "The project got canceled or delayed."
         }
       ];
 
       const WARMUP_CARDS = [
-        { id: 1, cs: "Optimizing our instructional calendar", plain: "Canceling your breaks / extra classes" },
-        { id: 2, cs: "Flexible, non-monetary enrichment duties", plain: "Unpaid extra work / grading" },
-        { id: 3, cs: "Streamlining departmental offerings", plain: "Cutting classes and teachers" },
-        { id: 4, cs: "Alternative assessment calibration", plain: "Curving the grades so everyone passes" },
-        { id: 5, cs: "Transitioning to a leaner resource model", plain: "No more printing budget / no AC" },
-        { id: 6, cs: "Leveraging cross-functional synergies", plain: "Making everyone do extra work for free" },
-        { id: 7, cs: "Exploring alternative career trajectories", plain: "Your contract isn't being renewed" },
-        { id: 8, cs: "Right-sizing our faculty ecosystem", plain: "Firing teachers" }
+        { id: 1, cs: "Adjusting our schedule", plain: "Cutting hours / canceling a class" },
+        { id: 2, cs: "Extra weekend support", plain: "Unpaid overtime" },
+        { id: 3, cs: "Cutting back on extras", plain: "No more free perks" },
+        { id: 4, cs: "A small grading update", plain: "We messed up the grades" },
+        { id: 5, cs: "Tighter budget this year", plain: "We're out of money" },
+        { id: 6, cs: "Sharing the workload", plain: "Do more work for the same pay" },
+        { id: 7, cs: "Exploring new opportunities", plain: "Getting fired / leaving" },
+        { id: 8, cs: "Right-sizing the team", plain: "Laying people off" }
       ];
 
       const DRILL_ITEMS = [
@@ -4970,13 +4970,13 @@
               id: 2, chunkIndex: 3, start: 31.6,
               phrase: "suboptimal configuration decisions were made",
               plain: "Someone on our team messed up the exam portal and lost midterm grades.",
-              tricks: ["passive", "euphemism"], trickLabel: "Passive + Euphemism",
+              tricks: ["passive", "euphemism", "jargon"], trickLabel: "All 3 Tricks",
               options: [
                 { text: "Someone on our team messed up the exam portal and lost midterm grades.", correct: true },
                 { text: "Routine system settings ran slightly slower than expected during peak uploads.", correct: false },
                 { text: "Instructors uploaded midterm spreadsheets using an outdated template format.", correct: false }
               ],
-              explanation: "‘decisions were made’ erases WHO broke the gradebook (Passive Voice), and ‘suboptimal’ softens ‘terrible mistake’ (Euphemism)."
+              explanation: "‘decisions were made’ hides WHO broke it (Passive Voice), ‘suboptimal’ softens ‘terrible mistake’ (Euphemism), and ‘suboptimal configuration decisions’ stacks abstract tech-speak (Jargon Stacking) — all three apply!"
             },
             {
               id: 3, chunkIndex: 5, start: 47.9,
@@ -5408,43 +5408,43 @@
       ];
 
       const SCENARIOS = [
-        "The exam portal crashed during finals",
-        "We accidentally deleted everyone's midterm grades",
-        "The faculty coffee machine broke and won't be replaced",
-        "No more free printing for teachers",
-        "Saturday make-up classes are now mandatory",
-        "The school trip is now a 2-hour Zoom tour",
-        "All faculty parking spaces were turned into a paid lot",
-        "The campus Wi-Fi will be offline all week before finals"
+        "Boss & Employee: “You forgot to turn in the big project on time.”",
+        "Dean & Student Rep: “The campus Wi-Fi will be down for the whole week.”",
+        "Manager & Customer: “The restaurant ran out of the main dish right after they ordered.”",
+        "Boss & Worker: “You have to cancel everyone's Friday day off.”",
+        "Teacher & Parent: “You lost half the class's midterm papers.”",
+        "Store Manager & Buyer: “The item they paid for is delayed by two weeks.”",
+        "Event Host & Guest: “The main guest speaker canceled 10 minutes before the show.”",
+        "HR & New Hire: “You accidentally promised them free lunch, which isn't a thing.”"
       ];
 
-      const BUZZWORDS = ["synergy", "pivot", "bandwidth", "stakeholders", "realignment", "proactive", "optics", "move the needle"];
+      const BUZZWORDS = ["update", "flexible", "challenge", "feedback", "delay", "moving forward", "team effort", "look into it"];
 
       const REWRITES = [
         {
           blunt: "“We canceled your summer bonus and added mandatory overtime.”",
-          spin: "“We are realigning annual compensation incentives to support peak-season operational continuity.”",
-          tricks: ["Euphemism", "Jargon Stacking"]
+          spin: "“We're pausing bonuses this summer and asking everyone for a bit of extra flexibility on hours.”",
+          tricks: ["Euphemism"]
         },
         {
           blunt: "“I forgot to attach the file and missed the client deadline.”",
-          spin: "“An unexpected delivery-timeline variance was experienced while final documentation alignment was completed.”",
+          spin: "“There was a small delay in sending over the final files, so the deadline has been pushed back.”",
           tricks: ["Passive Voice", "Euphemism"]
         },
         {
           blunt: "“Nobody liked the new product and sales dropped.”",
-          spin: "“We are observing an exciting opportunity to pivot our value proposition around evolving customer feedback.”",
-          tricks: ["Euphemism", "Jargon Stacking"]
+          spin: "“We're seeing mixed feedback on the new launch and looking at ways to improve it.”",
+          tricks: ["Euphemism"]
         },
         {
           blunt: "“We're closing the downtown branch because rent is too high.”",
-          spin: "“The decision has been taken to consolidate our regional footprint for enhanced long-term agility.”",
-          tricks: ["Passive Voice", "Jargon Stacking"]
+          spin: "“We've decided to move away from the downtown location to focus on our other branches.”",
+          tricks: ["Euphemism", "Passive Voice"]
         },
         {
           blunt: "“The Wi-Fi is down all day, so just figure it out.”",
-          spin: "“Teams are encouraged to leverage asynchronous, offline-first workflows during today's connectivity recalibration.”",
-          tricks: ["Euphemism", "Jargon Stacking"]
+          spin: "“We're currently experiencing connectivity issues, so please work offline for the rest of the day.”",
+          tricks: ["Euphemism"]
         }
       ];
 
@@ -5874,7 +5874,7 @@
         }
 
         const tc = activeTrackKey ? trackControllers.get(activeTrackKey) : null;
-        const showBuzzer = Boolean(tc && tc.getMode() === "second" && curSlide && curSlide.trackKey);
+        const showBuzzer = Boolean(tc && tc.getMode() === "second" && tc.getVariant() === "corp" && curSlide && curSlide.trackKey);
         dock.hidden = !showBuzzer;
         presenterBar.hidden = showBuzzer;
         appMain.classList.toggle("has-buzzer", showBuzzer);
@@ -6282,6 +6282,13 @@
 
       function formatTrickOverlapMessage(validTricks, pickedSet, explanation) {
         const remaining = validTricks.filter((tr) => !pickedSet.has(tr));
+        if (validTricks.length > 2) {
+          if (remaining.length > 0) {
+            const otherNames = remaining.map(trickLabel).join(" & ");
+            return `✓ Correct! Bonus note: this phrase also uses ${otherNames} — all ${validTricks.length} are accepted! (Tap ${otherNames} too to highlight them.) ${explanation}`;
+          }
+          return `✓ All ${validTricks.length} tricks highlighted! ${explanation}`;
+        }
         if (validTricks.length > 1 && remaining.length > 0) {
           const otherNames = remaining.map(trickLabel).join(" & ");
           return `✓ Correct! Bonus note: this phrase also uses ${otherNames} — both are accepted! (Tap ${otherNames} too to highlight both.) ${explanation}`;
@@ -6818,17 +6825,22 @@
 
         function applyMode() {
           const second = listenMode === "second";
+          const showDecodeUI = second && audioVariant === "corp";
           mount.querySelectorAll("[data-second-only]").forEach((el) => { el.hidden = !second; });
           mount.querySelectorAll("[data-first-only]").forEach((el) => { el.hidden = second; });
+          progressTicks.hidden = !showDecodeUI;
+          markersGrid.hidden = !showDecodeUI;
           transcriptCard.hidden = !(second && transcriptWanted);
-          if (!second) alertFeedback.hidden = true;
+          if (!showDecodeUI) alertFeedback.hidden = true;
           modeSwitch.dataset.mode = listenMode;
           btnFirst.setAttribute("aria-pressed", String(!second));
           btnSecond.setAttribute("aria-pressed", String(second));
           skillPill.dataset.stage = second ? "while-intensive" : "while-gist";
           skillPill.textContent = second ? "WHILE · Intensive & Critical" : "WHILE · Global (Gist)";
           leadEl.textContent = second
-            ? (cfg.secondLead || "Slap CS ALERT when you hear corporate speak — or tap markers #1 to #5.")
+            ? (audioVariant === "plain"
+                ? "Listening to the blunt translation — switch back to Corporate Speak to flag & decode."
+                : (cfg.secondLead || "Slap CS ALERT when you hear corporate speak — or tap markers #1 to #5."))
             : (cfg.firstLead || "Just listen for gist: tone and key claims. No pausing yet!");
           if (activeTrackKey === cfg.key) updateBottomChrome();
         }
@@ -6866,6 +6878,7 @@
             sourceLabel.textContent = isPlain ? "Built-In Voice (Plain)" : "Built-In Voice";
             btnSpeed.disabled = false;
           }
+          applyMode();
           restart();
         }
 
@@ -7207,6 +7220,7 @@
           cfg,
           targetState,
           getMode: () => listenMode,
+          getVariant: () => audioVariant,
           isPlaying: () => isPlaying,
           getScore,
           getTargetTime,
@@ -7435,7 +7449,7 @@
       function reelItem(text, placeholder = false) {
         const el = document.createElement("div");
         el.className = `reel-item${placeholder ? " placeholder" : ""}`;
-        el.textContent = placeholder ? text : `“${text}”`;
+        el.textContent = text;
         return el;
       }
 
@@ -7518,8 +7532,8 @@
         updateBuzzCounter(false);
       });
 
-      // 30s countdown + Web Audio chime
-      const TIMER_TOTAL = 30;
+      // 60s countdown + Web Audio chime
+      const TIMER_TOTAL = 60;
       const timerBox = $("timer-display-box");
       const timerNumber = $("timer-number");
       const timerFill = $("timer-bar-fill");
